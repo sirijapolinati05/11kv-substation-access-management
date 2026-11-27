@@ -1765,71 +1765,69 @@ export default function App() {
 
         {/* Modal Dialog for Staff Login */}
         {showStaffLoginModal && (
-          <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
-            <div className="bg-white border border-sky-300 rounded-2xl max-w-sm w-full p-5 shadow-2xl relative card-3d">
+          <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+            <div className="bg-white border border-sky-300 rounded-xl max-w-md md:max-w-lg w-full p-6 sm:p-8 shadow-2xl relative card-3d">
               {/* Close Button */}
               <button
                 onClick={() => setShowStaffLoginModal(false)}
-                className="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-600 p-1 rounded-full hover:bg-slate-100 transition"
+                className="absolute right-4 top-4 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition cursor-pointer"
               >
                 <XCircle className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center gap-2 mb-1.5">
-                <div className="p-1 rounded-lg bg-white border border-sky-200 shadow-sm flex items-center justify-center">
-                  <img src={vedantaLogo} alt="Vedanta Logo" className="h-6 w-auto object-contain" />
-                </div>
+              <div className="flex items-center gap-3.5 mb-2.5">
+                <img src={vedantaLogo} alt="Vedanta Logo" className="h-9 sm:h-11 w-auto object-contain shrink-0" />
                 <div>
-                  <h3 className="text-base font-black text-slate-900">Substation Management Login</h3>
-                  <p className="text-[10px] text-slate-500">Sign in with Username/Email &amp; Password</p>
+                  <h3 className="text-lg sm:text-xl font-black text-slate-900 leading-tight">Substation Management Login</h3>
+                  <p className="text-xs text-slate-500">Sign in with Username/Email/Staff ID &amp; Password/PIN</p>
                 </div>
               </div>
 
               {/* Notice */}
-              <div className="my-2.5 p-2 bg-sky-50 border border-sky-200 rounded-lg text-sky-900 text-[11px] flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#78be20]" />
+              <div className="my-3 p-2.5 bg-sky-50 border border-sky-200 rounded-lg text-sky-900 text-xs flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 shrink-0 text-[#78be20]" />
                 <span>Enter your credentials to access <strong>Supervisor Console or Admin Control</strong>.</span>
               </div>
 
-              <form onSubmit={handleRoleLogin} className="space-y-3 mt-2">
+              <form onSubmit={handleRoleLogin} className="space-y-4 mt-3">
                 {/* Username or Staff ID Input */}
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                     Username, Staff ID, or Email
                   </label>
                   <div className="relative">
-                    <User className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+                    <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                     <input
                       type="text"
                       autoFocus
                       value={loginUsernameInput}
                       onChange={e => setLoginUsernameInput(e.target.value)}
                       placeholder="e.g. admin, SUP-01, or name"
-                      className="w-full inset-3d border border-slate-300/90 focus:border-sky-500 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none transition font-sans bg-white"
+                      className="w-full inset-3d border border-slate-300/90 focus:border-sky-500 rounded-lg pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none transition font-sans bg-white"
                     />
                   </div>
                 </div>
 
                 {/* Password / PIN Input */}
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                     Password / PIN
                   </label>
                   <div className="relative">
-                    <KeyRound className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+                    <KeyRound className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
                     <input
                       type="password"
                       value={loginPasswordInput}
                       onChange={e => setLoginPasswordInput(e.target.value)}
                       placeholder="Enter login password or PIN"
-                      className="w-full inset-3d border border-slate-300/90 focus:border-sky-500 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none transition font-sans bg-white"
+                      className="w-full inset-3d border border-slate-300/90 focus:border-sky-500 rounded-lg pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none transition font-sans bg-white"
                     />
                   </div>
                 </div>
 
                 {loginError && (
-                  <div className="p-2 rounded-md bg-rose-50 border border-rose-300 text-rose-700 text-[11px] flex items-center gap-1.5">
-                    <XCircle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+                  <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-300 text-rose-700 text-xs flex items-center gap-2">
+                    <XCircle className="w-4 h-4 shrink-0 text-rose-500" />
                     <span>{loginError}</span>
                   </div>
                 )}
@@ -1837,9 +1835,9 @@ export default function App() {
                 {/* Submit Login Button */}
                 <button
                   type="submit"
-                  className="w-full py-2.5 btn-3d-primary text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 rounded-lg mt-2 cursor-pointer shadow-md"
+                  className="w-full py-3 btn-3d-primary text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 rounded-lg mt-3 cursor-pointer shadow-md"
                 >
-                  <Lock className="w-3.5 h-3.5" /> Enter Substation Dashboard
+                  <Lock className="w-4 h-4" /> Enter Substation Dashboard
                 </button>
               </form>
             </div>
