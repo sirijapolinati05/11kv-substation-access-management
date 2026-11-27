@@ -44,8 +44,14 @@ import {
 import QRCodeLib from 'qrcode';
 import { Employee, Engineer, AccessLog, DashboardData, StaffMember } from './types';
 
-// API Base URL (empty for local proxy, or VITE_API_URL when hosted on Vercel)
-const API_BASE_URL = ((import.meta as any).env?.VITE_API_URL || '').replace(/\/$/, '');
+// API Base URL: checks VITE_API_URL or defaults to your Render backend in production
+const API_BASE_URL = (
+  (import.meta as any).env?.VITE_API_URL || 
+  (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' 
+    ? 'https://one1kv-substation-access-management.onrender.com' 
+    : '')
+).replace(/\/$/, '');
+
 const apiFetch = (path: string, options?: RequestInit) => {
   const url = path.startsWith('/api') ? `${API_BASE_URL}${path}` : path;
   return fetch(url, options);
