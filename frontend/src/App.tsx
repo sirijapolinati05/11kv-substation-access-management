@@ -2216,14 +2216,14 @@ export default function App() {
                       loadEngineerRequests();
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl font-bold text-xs transition relative cursor-pointer ${
+                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-xs transition relative cursor-pointer ${
                       activeTab === 'engineer'
                         ? 'btn-3d-primary text-white shadow-md'
                         : 'text-slate-700 hover:bg-sky-50 hover:text-sky-900'
                     }`}
                     title="Supervisor Approvals"
                   >
-                    <div className={`p-1.5 rounded-lg shrink-0 ${activeTab === 'engineer' ? 'bg-white/20' : 'bg-sky-100 text-sky-700'}`}>
+                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'engineer' ? 'bg-white/20' : 'bg-sky-100 text-sky-700'}`}>
                       <UserCheck className="w-4 h-4" />
                     </div>
                     {!isSidebarCollapsed && (
@@ -2250,14 +2250,14 @@ export default function App() {
                       loadDashboard();
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl font-bold text-xs transition relative cursor-pointer ${
+                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-xs transition relative cursor-pointer ${
                       activeTab === 'dashboard'
                         ? 'btn-3d-primary text-white shadow-md'
                         : 'text-slate-700 hover:bg-sky-50 hover:text-sky-900'
                     }`}
                     title="Supervisor Analytics"
                   >
-                    <div className={`p-1.5 rounded-lg shrink-0 ${activeTab === 'dashboard' ? 'bg-white/20' : 'bg-amber-100 text-amber-700'}`}>
+                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'dashboard' ? 'bg-white/20' : 'bg-amber-100 text-amber-700'}`}>
                       <Activity className="w-4 h-4" />
                     </div>
                     {!isSidebarCollapsed && (
@@ -2276,14 +2276,14 @@ export default function App() {
                       setActiveTab('badges');
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl font-bold text-xs transition relative cursor-pointer ${
+                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-xs transition relative cursor-pointer ${
                       activeTab === 'badges'
                         ? 'btn-3d-primary text-white shadow-md'
                         : 'text-slate-700 hover:bg-sky-50 hover:text-sky-900'
                     }`}
                     title="Employee ID Badges"
                   >
-                    <div className={`p-1.5 rounded-lg shrink-0 ${activeTab === 'badges' ? 'bg-white/20' : 'bg-sky-100 text-sky-700'}`}>
+                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'badges' ? 'bg-white/20' : 'bg-sky-100 text-sky-700'}`}>
                       <Contact className="w-4 h-4" />
                     </div>
                     {!isSidebarCollapsed && (
@@ -2303,14 +2303,14 @@ export default function App() {
                       loadEngineers();
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl font-bold text-xs transition relative cursor-pointer ${
+                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-xs transition relative cursor-pointer ${
                       activeTab === 'authorized_engineers'
                         ? 'btn-3d-primary text-white shadow-md'
                         : 'text-slate-700 hover:bg-sky-50 hover:text-sky-900'
                     }`}
                     title="Authorized Engineers"
                   >
-                    <div className={`p-1.5 rounded-lg shrink-0 ${activeTab === 'authorized_engineers' ? 'bg-white/20' : 'bg-emerald-100 text-emerald-700'}`}>
+                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'authorized_engineers' ? 'bg-white/20' : 'bg-emerald-100 text-emerald-700'}`}>
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     {!isSidebarCollapsed && (
@@ -2330,7 +2330,7 @@ export default function App() {
           {/* Bottom of Sidebar: Compact Substation Status & Quick Toggle */}
           <div className="p-3 border-t border-sky-100 bg-sky-50/50 space-y-2">
             {!isSidebarCollapsed ? (
-              <div className="p-2.5 bg-white border border-sky-200 rounded-xl shadow-xs">
+              <div className="p-2.5 bg-white border border-sky-200 rounded-lg shadow-xs">
                 <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
                   <div className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></div>
                   <span>11 kV Interlock Active</span>
