@@ -2471,7 +2471,7 @@ export default function App() {
                 </button>
                 <button
                   onClick={loadDashboard}
-                  className="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center gap-2 transition shadow-sm"
+                  className="px-3.5 py-2 rounded-none bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center gap-2 transition shadow-sm cursor-pointer"
                 >
                   <RefreshCw className="w-4 h-4" /> Refresh
                 </button>
