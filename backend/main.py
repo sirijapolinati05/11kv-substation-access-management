@@ -502,16 +502,17 @@ def delete_employee(emp_id: str, db: Session = Depends(get_db)):
 
 @app.post("/api/auth/staff-login")
 def staff_login(req: schemas.StaffLoginRequest, db: Session = Depends(get_db)):
-    # Verify by role, username/email, and password
-    role = req.role.strip().lower()
+    # Auto-detect role or verify by username/email/staff_id and password
+    role = (req.role or "").strip().lower()
     user_or_email = (req.username_or_email or req.staff_id or "").strip()
     pwd = (req.password or req.pin or "").strip()
     
-    # 1. Admin Role Verification
-    if role == "admin":
-        valid_admins = ["admin", "admin@substation.gov", "admin@substation.gov.in", "adm-001", "administrator"]
-        # Allow default or matching admin credentials
-        if (not user_or_email or user_or_email.lower() in valid_admins) and pwd in ["admin123", "admin", "9999", "password", "password123"]:
+    valid_admins = ["admin", "admin@substation.gov", "admin@substation.gov.in", "adm-001", "administrator"]
+    admin_passwords = ["admin123", "admin", "9999", "password", "password123"]
+    
+    # 1. Check if user is Admin by explicit role or matching admin credentials
+    if role == "admin" or (not role and user_or_email.lower() in valid_admins):
+        if (not user_or_email or user_or_email.lower() in valid_admins) and pwd in admin_passwords:
             return {
                 "success": True,
                 "role": "admin",
@@ -526,50 +527,63 @@ def staff_login(req: schemas.StaffLoginRequest, db: Session = Depends(get_db)):
                     "active": True
                 }
             }
-        else:
+        elif role == "admin":
             raise HTTPException(status_code=401, detail="Invalid Admin Username/Email or Password.")
 
-    # 2. Supervisor Role Verification
-    if role == "supervisor":
-        # Search by email, staff_id, or name
-        staff_query = db.query(models.SystemStaff).filter(
-            models.SystemStaff.role == "supervisor",
-            models.SystemStaff.active == True
-        )
-        if user_or_email:
-            staff_query = staff_query.filter(
-                or_(
-                    func.lower(models.SystemStaff.email) == user_or_email.lower(),
-                    func.lower(models.SystemStaff.staff_id) == user_or_email.lower(),
-                    func.lower(models.SystemStaff.name) == user_or_email.lower()
-                )
+    # 2. Check Database for Supervisor
+    staff_query = db.query(models.SystemStaff).filter(
+        models.SystemStaff.active == True
+    )
+    if user_or_email:
+        staff_query = staff_query.filter(
+            or_(
+                func.lower(models.SystemStaff.email) == user_or_email.lower(),
+                func.lower(models.SystemStaff.staff_id) == user_or_email.lower(),
+                func.lower(models.SystemStaff.name) == user_or_email.lower()
             )
-        staff_member = staff_query.first()
+        )
+    staff_member = staff_query.first()
 
-        # Check password against configured pin / default
-        if staff_member:
-            if pwd in [staff_member.pin, "5678", "supervisor123", "password", "password123"]:
-                staff_resp = schemas.StaffResponse.from_orm(staff_member)
-                return {
-                    "success": True,
-                    "role": "supervisor",
-                    "staff": staff_resp
-                }
-            else:
-                raise HTTPException(status_code=401, detail="Incorrect Password for Supervisor.")
+    # Check password against configured pin / default
+    if staff_member:
+        if pwd in [staff_member.pin, "5678", "supervisor123", "password", "password123"]:
+            staff_resp = schemas.StaffResponse.from_orm(staff_member)
+            return {
+                "success": True,
+                "role": staff_member.role,
+                "staff": staff_resp
+            }
         else:
-            # Fallback for default supervisor username/email
-            if (not user_or_email or user_or_email.lower() in ["supervisor", "supervisor@substation.gov", "sup-01", "sup-501"]) and pwd in ["5678", "supervisor123", "password", "password123"]:
-                default_staff = db.query(models.SystemStaff).filter(models.SystemStaff.role == "supervisor").first()
-                staff_resp = schemas.StaffResponse.from_orm(default_staff) if default_staff else None
-                return {
-                    "success": True,
-                    "role": "supervisor",
-                    "staff": staff_resp
+            raise HTTPException(status_code=401, detail="Incorrect Password.")
+    else:
+        # Fallback for default supervisor username/email
+        if (not user_or_email or user_or_email.lower() in ["supervisor", "supervisor@substation.gov", "sup-01", "sup-501"]) and pwd in ["5678", "supervisor123", "password", "password123"]:
+            default_staff = db.query(models.SystemStaff).filter(models.SystemStaff.role == "supervisor").first()
+            staff_resp = schemas.StaffResponse.from_orm(default_staff) if default_staff else None
+            return {
+                "success": True,
+                "role": "supervisor",
+                "staff": staff_resp
+            }
+        
+        # Check admin credentials as a fallback if role was omitted
+        if user_or_email.lower() in valid_admins and pwd in admin_passwords:
+            return {
+                "success": True,
+                "role": "admin",
+                "staff": {
+                    "staff_id": "ADM-001",
+                    "name": "System Administrator",
+                    "role": "admin",
+                    "designation": "Substation Chief Admin",
+                    "email": "admin@substation.gov.in",
+                    "phone": "+91-9988776655",
+                    "pin": "admin123",
+                    "active": True
                 }
-            raise HTTPException(status_code=401, detail="Supervisor account not found or invalid password.")
+            }
 
-    raise HTTPException(status_code=400, detail="Invalid role specified.")
+        raise HTTPException(status_code=401, detail="Account not found or invalid credentials.")
 
 if __name__ == "__main__":
     import uvicorn

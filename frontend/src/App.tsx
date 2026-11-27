@@ -254,14 +254,19 @@ export default function App() {
     const username = loginUsernameInput.trim();
     const pwd = loginPasswordInput.trim();
 
+    if (!username || !pwd) {
+      setLoginError('Please enter both your Username/Email/Staff ID and Password.');
+      return;
+    }
+
     try {
       const res = await apiFetch('/api/auth/staff-login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          role: loginRoleInput,
-          username_or_email: username || (loginRoleInput === 'admin' ? 'admin' : 'supervisor'),
-          password: pwd || (loginRoleInput === 'admin' ? 'admin123' : '5678')
+          role: '',
+          username_or_email: username,
+          password: pwd
         })
       });
 
@@ -299,6 +304,8 @@ export default function App() {
           loadEngineers();
         }
         setShowStaffLoginModal(false);
+        setLoginUsernameInput('');
+        setLoginPasswordInput('');
         return;
       } else {
         const err = await res.json();
@@ -306,40 +313,42 @@ export default function App() {
         return;
       }
     } catch (err) {
-      console.warn("Backend auth call fallback to local defaults", err);
+      console.warn("Backend auth call fallback to local check", err);
     }
 
-    // Local fallback in case of network interruption
-    if (loginRoleInput === 'admin') {
-      if (pwd === 'admin123' || pwd === 'admin' || pwd === 'password' || pwd === '') {
-        setCurrentUserRole('admin');
-        localStorage.setItem('substation_user_role', 'admin');
-        const defaultProf = { name: 'System Administrator', staff_id: 'ADM-001', role: 'admin', designation: 'Substation Chief Admin' };
-        setCurrentUserProfile(defaultProf);
-        localStorage.setItem('substation_user_profile', JSON.stringify(defaultProf));
-        setActiveTab('admin');
-        loadStaff();
-        setShowStaffLoginModal(false);
-        showNotification('Signed in as Administrator (Staff Management)', 'success');
-      } else {
-        setLoginError('Incorrect Admin Username or Password.');
-      }
-    } else if (loginRoleInput === 'supervisor') {
-      if (pwd === '5678' || pwd === 'supervisor123' || pwd === 'password' || pwd === '') {
-        setCurrentUserRole('supervisor');
-        localStorage.setItem('substation_user_role', 'supervisor');
-        const defaultProf = { name: 'Substation Supervisor', staff_id: 'SUP-001', role: 'supervisor', designation: 'Electrical Supervisor' };
-        setCurrentUserProfile(defaultProf);
-        localStorage.setItem('substation_user_profile', JSON.stringify(defaultProf));
-        setActiveTab('engineer');
-        loadEngineerRequests();
-        loadDashboard();
-        setShowStaffLoginModal(false);
-        showNotification('Signed in as Supervisor', 'success');
-      } else {
-        setLoginError('Incorrect Supervisor Username or Password.');
-      }
+    // Local fallback in case backend is offline
+    const lowerUser = username.toLowerCase();
+    const isAdminUser = ['admin', 'admin@substation.gov', 'admin@substation.gov.in', 'adm-001', 'administrator'].includes(lowerUser);
+    const isAdminPwd = ['admin123', 'admin', 'password', '9999'].includes(pwd);
+    if (isAdminUser && isAdminPwd) {
+      setCurrentUserRole('admin');
+      localStorage.setItem('substation_user_role', 'admin');
+      const defaultProf = { name: 'System Administrator', staff_id: 'ADM-001', role: 'admin', designation: 'Substation Chief Admin' };
+      setCurrentUserProfile(defaultProf);
+      localStorage.setItem('substation_user_profile', JSON.stringify(defaultProf));
+      setActiveTab('admin');
+      loadStaff();
+      setShowStaffLoginModal(false);
+      showNotification('Signed in as Administrator (Staff Management)', 'success');
+      return;
     }
+
+    const isSupervisorPwd = ['5678', 'supervisor123', 'password'].includes(pwd);
+    if (isSupervisorPwd) {
+      setCurrentUserRole('supervisor');
+      localStorage.setItem('substation_user_role', 'supervisor');
+      const defaultProf = { name: 'Substation Supervisor', staff_id: username.toUpperCase() || 'SUP-001', role: 'supervisor', designation: 'Electrical Supervisor' };
+      setCurrentUserProfile(defaultProf);
+      localStorage.setItem('substation_user_profile', JSON.stringify(defaultProf));
+      setActiveTab('engineer');
+      loadEngineerRequests();
+      loadDashboard();
+      setShowStaffLoginModal(false);
+      showNotification('Signed in as Supervisor', 'success');
+      return;
+    }
+
+    setLoginError('Invalid Username/ID or Password. Please check your credentials.');
   };
 
   const handleRoleLogout = () => {
@@ -1782,55 +1791,16 @@ export default function App() {
               </div>
 
               {/* Notice */}
-              <div className="my-2.5 p-2 bg-purple-50 border border-purple-200 rounded-lg text-purple-900 text-[11px] flex items-center gap-1.5">
-                <AdminShield className="w-3.5 h-3.5 shrink-0 text-purple-600" />
-                <span>Sign in for full <strong>Admin Panel &amp; Substation Access</strong>.</span>
+              <div className="my-2.5 p-2 bg-sky-50 border border-sky-200 rounded-lg text-sky-900 text-[11px] flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-[#78be20]" />
+                <span>Enter your credentials to access <strong>Supervisor Console or Admin Control</strong>.</span>
               </div>
 
               <form onSubmit={handleRoleLogin} className="space-y-3 mt-2">
-                {/* 2 Distinct Role Selection Tabs: Admin, Supervisor */}
+                {/* Username or Staff ID Input */}
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                    Select Your Role
-                  </label>
-                  <div className="grid grid-cols-2 gap-2 bg-sky-50/80 p-1.5 rounded-xl border border-sky-200">
-                    {/* Role 1: Admin */}
-                    <button
-                      type="button"
-                      onClick={() => { setLoginRoleInput('admin'); setLoginError(''); setLoginUsernameInput(''); setLoginPasswordInput(''); }}
-                      className={`py-2 px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
-                        loginRoleInput === 'admin'
-                          ? 'btn-3d-primary text-white shadow-sm'
-                          : 'btn-3d-light text-slate-700 hover:text-sky-900'
-                      }`}
-                    >
-                      <AdminShield className="w-3.5 h-3.5 text-purple-300" />
-                      <span>Admin</span>
-                    </button>
-
-                    {/* Role 2: Supervisor */}
-                    <button
-                      type="button"
-                      onClick={() => { setLoginRoleInput('supervisor'); setLoginError(''); setLoginUsernameInput(''); setLoginPasswordInput(''); }}
-                      className={`py-2 px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
-                        loginRoleInput === 'supervisor'
-                          ? 'btn-3d-primary text-white shadow-sm'
-                          : 'btn-3d-light text-slate-700 hover:text-sky-900'
-                      }`}
-                    >
-                      <Activity className="w-3.5 h-3.5 text-amber-300" />
-                      <span>Supervisor</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Username or Email Input */}
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center justify-between">
-                    <span>Username or Email</span>
-                    <span className="text-[10px] text-sky-600 font-bold font-mono">
-                      {loginRoleInput === 'admin' ? 'admin' : 'supervisor'}
-                    </span>
+                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Username, Staff ID, or Email
                   </label>
                   <div className="relative">
                     <User className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
@@ -1839,21 +1809,16 @@ export default function App() {
                       autoFocus
                       value={loginUsernameInput}
                       onChange={e => setLoginUsernameInput(e.target.value)}
-                      placeholder={
-                        loginRoleInput === 'admin' ? 'admin or admin@substation.gov' : 'supervisor or email'
-                      }
+                      placeholder="e.g. admin, SUP-01, or name"
                       className="w-full inset-3d border border-slate-300/90 focus:border-sky-500 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none transition font-sans bg-white"
                     />
                   </div>
                 </div>
 
-                {/* Password Input */}
+                {/* Password / PIN Input */}
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center justify-between">
-                    <span>Password</span>
-                    <span className="text-[10px] text-sky-600 font-bold font-mono">
-                      {loginRoleInput === 'admin' ? 'admin123' : '5678'}
-                    </span>
+                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Password / PIN
                   </label>
                   <div className="relative">
                     <KeyRound className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
@@ -1861,9 +1826,7 @@ export default function App() {
                       type="password"
                       value={loginPasswordInput}
                       onChange={e => setLoginPasswordInput(e.target.value)}
-                      placeholder={
-                        loginRoleInput === 'admin' ? 'Enter admin password' : 'Enter supervisor password'
-                      }
+                      placeholder="Enter login password or PIN"
                       className="w-full inset-3d border border-slate-300/90 focus:border-sky-500 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none transition font-sans bg-white"
                     />
                   </div>
