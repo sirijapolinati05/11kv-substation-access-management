@@ -1465,10 +1465,8 @@ export default function App() {
 
         {/* Compact Top Navbar */}
         <header className="bg-white/95 backdrop-blur-md border-b border-sky-200 px-4 sm:px-6 py-2.5 flex items-center justify-between shrink-0 shadow-sm">
-          <div className="flex items-center gap-2.5">
-            <div className="bg-white border border-sky-200 p-1 rounded-lg shadow-sm flex items-center justify-center shrink-0">
-              <img src={vedantaLogo} alt="Vedanta Logo" className="h-7 w-auto object-contain" />
-            </div>
+          <div className="flex items-center gap-3">
+            <img src={vedantaLogo} alt="Vedanta Logo" className="h-10 sm:h-12 w-auto object-contain shrink-0" />
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="badge-3d-danger text-[8px] font-black tracking-widest uppercase px-1.5 py-0.2 font-mono">
@@ -1901,7 +1899,7 @@ export default function App() {
 
       {/* Top Header - Clean, responsive, with mobile hamburger toggle and profile */}
       <header className="bg-white/95 backdrop-blur-md border-b border-sky-200/80 shadow-sm sticky top-0 z-40 w-full shrink-0">
-        <div className="w-full pl-0 pr-3 sm:pr-6 lg:pr-8 py-1.5 sm:py-2 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="w-full pl-0 pr-3 sm:pr-6 lg:pr-8 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-4">
           
           {/* Left: Hamburger Button (for mobile) & Branding */}
           <div className="flex items-center space-x-2 sm:space-x-3 shrink-0 min-w-0">
@@ -1921,7 +1919,7 @@ export default function App() {
               <X className="w-5 h-5" />
             </button>
 
-            <img src={vedantaLogo} alt="Vedanta Logo" className="h-9 sm:h-11 w-auto object-contain shrink-0" />
+            <img src={vedantaLogo} alt="Vedanta Logo" className="h-12 sm:h-14 md:h-16 w-auto object-contain shrink-0" />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="badge-3d-danger text-[8px] sm:text-[9px] font-black tracking-widest uppercase px-1.5 py-0.2 font-mono shrink-0">
