@@ -7,14 +7,14 @@ html, body {
   max-width: 100vw;
 }
 
-/* High-voltage Safety Stripe Pattern */
+/* High-voltage Safety Stripe Pattern with Vedanta Deep Navy and Vibrant Green */
 .hazard-stripe {
   background: repeating-linear-gradient(
     -45deg,
-    #f59e0b,
-    #f59e0b 10px,
-    #0284c7 10px,
-    #0284c7 20px
+    #003366,
+    #003366 12px,
+    #78be20 12px,
+    #78be20 24px
   );
 }
 
@@ -98,43 +98,43 @@ html, body {
 
 /* 3D Bulged Sky-Blue KPI & Stat Cards with Matching 1px Sky Border All Around */
 .stat-card-3d-sky {
-  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
-  border: 1px solid #7dd3fc;
+  background: linear-gradient(180deg, #f0f7ff 0%, #e6f4ea 100%);
+  border: 1px solid #bae6fd;
   border-radius: 8px;
-  box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.15),
-              0 2px 4px -1px rgba(2, 132, 199, 0.1),
+  box-shadow: 0 4px 6px -1px rgba(0, 51, 102, 0.1),
+              0 2px 4px -1px rgba(0, 51, 102, 0.06),
               inset 0 1px 0 rgba(255, 255, 255, 0.95),
-              0 2.5px 0 #0284c7;
+              0 2.5px 0 #003366;
   transition: all 0.15s ease-in-out;
 }
 
 .stat-card-3d-sky:hover {
   transform: translateY(-2px);
-  background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%);
-  border: 1px solid #38bdf8;
-  box-shadow: 0 6px 10px -1px rgba(2, 132, 199, 0.25),
+  background: linear-gradient(180deg, #ffffff 0%, #edf7ed 100%);
+  border: 1px solid #78be20;
+  box-shadow: 0 6px 10px -1px rgba(120, 190, 32, 0.25),
               inset 0 1px 0 rgba(255, 255, 255, 1),
-              0 3.5px 0 #0369a1;
+              0 3.5px 0 #5c9616;
 }
 
 /* 3D Bulged & Raised Button Styles with Subtle/Slight Rounded Corners (rounded-md / rounded-lg) */
 .btn-3d-primary {
-  background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
-  border: 1px solid #075985;
+  background: linear-gradient(180deg, #025091 0%, #003366 100%);
+  border: 1px solid #002244;
   border-top-color: #38bdf8;
   border-radius: 6px;
-  box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.35),
-              0 2px 4px -2px rgba(2, 132, 199, 0.2),
+  box-shadow: 0 4px 6px -1px rgba(0, 51, 102, 0.35),
+              0 2px 4px -2px rgba(0, 51, 102, 0.2),
               inset 0 1px 0 rgba(255, 255, 255, 0.4),
-              0 3px 0 #075985;
+              0 3px 0 #002244;
   transition: all 0.12s ease-in-out;
 }
 
 .btn-3d-primary:hover:not(:disabled) {
-  background: linear-gradient(180deg, #0369a1 0%, #075985 100%);
-  box-shadow: 0 5px 8px -1px rgba(2, 132, 199, 0.45),
+  background: linear-gradient(180deg, #003366 0%, #002244 100%);
+  box-shadow: 0 5px 8px -1px rgba(0, 51, 102, 0.45),
               inset 0 1px 0 rgba(255, 255, 255, 0.5),
-              0 3px 0 #0c4a6e;
+              0 3px 0 #001830;
   transform: translateY(-1px);
 }
 
@@ -142,33 +142,33 @@ html, body {
   transform: translateY(2px);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2),
               inset 0 2px 4px rgba(0, 0, 0, 0.3),
-              0 1px 0 #075985;
+              0 1px 0 #002244;
 }
 
 .btn-3d-success {
-  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
-  border: 1px solid #047857;
-  border-top-color: #6ee7b7;
+  background: linear-gradient(180deg, #78be20 0%, #5c9616 100%);
+  border: 1px solid #4a7a12;
+  border-top-color: #a6db4d;
   border-radius: 6px;
-  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.35),
+  box-shadow: 0 4px 6px -1px rgba(120, 190, 32, 0.35),
               inset 0 1px 0 rgba(255, 255, 255, 0.4),
-              0 3px 0 #047857;
+              0 3px 0 #4a7a12;
   transition: all 0.12s ease-in-out;
 }
 
 .btn-3d-success:hover:not(:disabled) {
-  background: linear-gradient(180deg, #059669 0%, #047857 100%);
+  background: linear-gradient(180deg, #5c9616 0%, #4a7a12 100%);
   transform: translateY(-1px);
-  box-shadow: 0 5px 8px -1px rgba(16, 185, 129, 0.45),
+  box-shadow: 0 5px 8px -1px rgba(120, 190, 32, 0.45),
               inset 0 1px 0 rgba(255, 255, 255, 0.5),
-              0 3px 0 #065f46;
+              0 3px 0 #3d640e;
 }
 
 .btn-3d-success:active:not(:disabled) {
   transform: translateY(2px);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2),
               inset 0 2px 4px rgba(0, 0, 0, 0.3),
-              0 1px 0 #047857;
+              0 1px 0 #4a7a12;
 }
 
 .btn-3d-light {
@@ -234,13 +234,13 @@ html, body {
 }
 
 .badge-3d-success {
-  background: linear-gradient(180deg, #10b981 0%, #047857 100%);
-  border: 1px solid #065f46;
-  border-top-color: #6ee7b7;
+  background: linear-gradient(180deg, #78be20 0%, #5c9616 100%);
+  border: 1px solid #4a7a12;
+  border-top-color: #a6db4d;
   border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3),
+  box-shadow: 0 2px 4px rgba(120, 190, 32, 0.3),
               inset 0 1px 0 rgba(255, 255, 255, 0.45),
-              0 1.5px 0 #065f46;
+              0 1.5px 0 #4a7a12;
   color: #ffffff;
 }
 
@@ -256,13 +256,13 @@ html, body {
 }
 
 .badge-3d-sky {
-  background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
-  border: 1px solid #075985;
+  background: linear-gradient(180deg, #025091 0%, #003366 100%);
+  border: 1px solid #002244;
   border-top-color: #7dd3fc;
   border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(2, 132, 199, 0.3),
+  box-shadow: 0 2px 4px rgba(0, 51, 102, 0.3),
               inset 0 1px 0 rgba(255, 255, 255, 0.45),
-              0 1.5px 0 #075985;
+              0 1.5px 0 #002244;
   color: #ffffff;
 }
 
@@ -290,9 +290,9 @@ html, body {
 }
 
 .progress-bar-3d-sky {
-  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%);
+  background: linear-gradient(180deg, #78be20 0%, #025091 50%, #003366 100%);
   border-radius: 4px;
-  box-shadow: 0 1px 2px rgba(2, 132, 199, 0.4),
+  box-shadow: 0 1px 2px rgba(0, 51, 102, 0.4),
               inset 0 1px 0 rgba(255, 255, 255, 0.6),
               inset 0 -1px 0 rgba(0, 0, 0, 0.25);
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
