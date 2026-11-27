@@ -54,6 +54,15 @@ app.add_middleware(
 
 # ----------------- APIs -----------------
 
+@app.get("/")
+def root():
+    return {
+        "status": "online",
+        "service": "11 kV Substation Digital Access Backend API",
+        "database_dialect": DB_DIALECT,
+        "docs": "/docs"
+    }
+
 @app.get("/api/health")
 def health_check():
     return {"status": "ok", "database_dialect": DB_DIALECT, "system": "11kV Digital Access Management"}
