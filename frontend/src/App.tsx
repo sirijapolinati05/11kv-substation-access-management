@@ -2364,10 +2364,10 @@ export default function App() {
         {/* ============================================================== */}
         {activeTab === 'engineer' && (
           <div className="space-y-6">
-            <div className="bg-gradient-to-r from-sky-100 via-white to-sky-50 p-5 rounded-2xl border border-sky-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="bg-gradient-to-r from-sky-100 via-white to-sky-50 p-5 rounded-lg border border-sky-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="badge-3d-sky px-2.5 py-0.5 text-xs font-mono font-bold">
+                  <span className="badge-3d-sky px-2.5 py-0.5 text-xs font-mono font-bold rounded">
                     SUBSTATION SUPERVISORS CONSOLE
                   </span>
                   <span className="text-xs text-slate-500">Live Permit Queue: Broadcasted to all Supervisors</span>
@@ -2381,14 +2381,15 @@ export default function App() {
               </div>
               <button
                 onClick={loadEngineerRequests}
-                className="px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-800 border border-sky-200 text-xs font-semibold flex items-center gap-2 transition shadow-sm"
+                className="px-3.5 py-2 rounded-none bg-white hover:bg-sky-50 text-sky-800 border border-sky-300 text-xs font-semibold flex items-center gap-2 transition shadow-sm cursor-pointer"
+                title="Refresh Permit Approvals Queue"
               >
                 <RefreshCw className="w-4 h-4 text-sky-600" /> Refresh Queue
               </button>
             </div>
 
             {pendingRequests.length === 0 ? (
-              <div className="bg-white border border-sky-200 rounded-2xl p-12 text-center shadow-sm">
+              <div className="bg-white border border-sky-200 rounded-lg p-12 text-center shadow-sm">
                 <ShieldCheck className="w-12 h-12 text-emerald-600 mx-auto mb-2" />
                 <h4 className="text-base font-bold text-slate-800">No Pending Approvals</h4>
                 <p className="text-xs text-slate-500 mt-1">All 11 kV Substation entry requests have been reviewed.</p>
