@@ -1569,37 +1569,28 @@ export default function App() {
         {/* Modal Dialog for 11kV Room Door Scanner (Vedanta Themed UI from user reference) */}
         {showDoorScannerModal && (
           <div className="fixed inset-0 bg-slate-900/75 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-            <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative border border-slate-200 overflow-hidden font-sans">
+            <div className="bg-white rounded-lg max-w-xl w-full p-5 sm:p-6 shadow-2xl relative border border-slate-200 overflow-hidden font-sans">
               
               {/* Top Close Button */}
               <button
                 onClick={() => setShowDoorScannerModal(false)}
-                className="absolute right-4 top-4 text-slate-400 hover:text-slate-700 p-1.5 rounded-full hover:bg-slate-100 transition z-10 cursor-pointer"
+                className="absolute right-4 top-4 text-slate-400 hover:text-slate-700 p-1 rounded-full hover:bg-slate-100 transition z-10 cursor-pointer"
               >
-                <XCircle className="w-6 h-6" />
+                <XCircle className="w-5 h-5" />
               </button>
 
               {/* Header with Vedanta Branding & Title */}
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
                 <div className="flex items-center gap-3">
-                  {/* Vedanta Logo Badge */}
-                  <div className="flex items-center gap-2">
-                    <div className="relative w-9 h-9 rounded-full bg-gradient-to-tr from-sky-600 via-teal-500 to-emerald-500 flex items-center justify-center shadow-sm">
-                      <div className="w-5 h-5 rounded-full border-2 border-white/80 border-t-transparent animate-spin-slow"></div>
-                      <span className="absolute text-[8px] font-black text-white">V</span>
-                    </div>
-                    <div>
-                      <div className="text-xl font-black tracking-tight text-[#004b87] leading-none">vedanta</div>
-                      <div className="text-[9px] font-bold text-emerald-600 tracking-wider">transforming for good</div>
-                    </div>
-                  </div>
+                  {/* Vedanta Logo */}
+                  <img src={vedantaLogo} alt="Vedanta Logo" className="h-10 sm:h-12 w-auto object-contain shrink-0" />
 
                   {/* Vertical Divider */}
                   <div className="h-8 w-px bg-slate-300 mx-1"></div>
 
                   {/* Substation Title */}
                   <div>
-                    <h3 className="text-lg font-black text-slate-900 leading-tight">11 kV Room Door Scanner</h3>
+                    <h3 className="text-base sm:text-lg font-black text-slate-900 leading-tight">11 kV Room Door Scanner</h3>
                     <p className="text-[11px] text-slate-500 font-medium">Physical Entry &amp; Exit Keypad Terminal</p>
                   </div>
                 </div>
@@ -1610,7 +1601,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => { setDoorScannerMode('IN'); setDoorScanResult(null); }}
-                  className={`py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer ${
+                  className={`py-2.5 px-4 rounded-lg text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer ${
                     doorScannerMode === 'IN'
                       ? 'bg-[#00407a] text-white shadow-md shadow-sky-900/20'
                       : 'bg-slate-100/90 hover:bg-slate-200 text-[#00407a] border border-slate-200/80'
@@ -1622,7 +1613,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => { setDoorScannerMode('OUT'); setDoorScanResult(null); }}
-                  className={`py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer ${
+                  className={`py-2.5 px-4 rounded-lg text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer ${
                     doorScannerMode === 'OUT'
                       ? 'bg-[#00407a] text-white shadow-md shadow-sky-900/20'
                       : 'bg-slate-100/90 hover:bg-slate-200 text-[#00407a] border border-slate-200/80'
@@ -1634,9 +1625,9 @@ export default function App() {
               </div>
 
               {/* Status Banner with Dark Curvature & Worker Outline */}
-              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0c1f2d] via-[#102a3a] to-[#0c1f2d] text-white p-4 sm:p-5 shadow-inner mb-5 border border-slate-800">
+              <div className="relative overflow-hidden rounded-lg bg-gradient-to-r from-[#0c1f2d] via-[#102a3a] to-[#0c1f2d] text-white p-4 shadow-inner mb-4 border border-slate-800">
                 <div className="relative z-10 flex items-start gap-3">
-                  <div className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
+                  <div className={`w-6 h-6 rounded-md flex items-center justify-center font-bold text-xs shrink-0 ${
                     doorScannerMode === 'IN' ? 'bg-[#76b82a] text-slate-900' : 'bg-rose-500 text-white'
                   }`}>
                     {doorScannerMode === 'IN' ? 'i' : '!'}
@@ -1715,13 +1706,13 @@ export default function App() {
                       value={doorScannerCodeInput}
                       onChange={e => setDoorScannerCodeInput(e.target.value.toUpperCase())}
                       placeholder={doorScannerMode === 'IN' ? 'ENTER E.G. IN-74928' : 'ENTER E.G. OUT-83912'}
-                      className="w-full bg-slate-50 border-2 border-slate-300 hover:border-emerald-500 focus:border-emerald-600 rounded-xl pl-11 pr-4 py-3 text-sm sm:text-base font-mono font-black text-slate-800 placeholder-slate-400 focus:outline-none transition uppercase tracking-widest shadow-inner"
+                      className="w-full bg-slate-50 border-2 border-slate-300 hover:border-emerald-500 focus:border-emerald-600 rounded-lg pl-11 pr-4 py-2.5 text-sm sm:text-base font-mono font-black text-slate-800 placeholder-slate-400 focus:outline-none transition uppercase tracking-widest shadow-inner"
                     />
                   </div>
                 </div>
 
                 {doorScanResult && (
-                  <div className={`p-3.5 rounded-xl border text-xs ${
+                  <div className={`p-3 rounded-lg border text-xs ${
                     doorScanResult.success ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-rose-50 border-rose-300 text-rose-800'
                   }`}>
                     <div className="font-bold flex items-center gap-1.5">
@@ -1740,7 +1731,7 @@ export default function App() {
                 {/* Big Green Vedanta Gradient Action Button with Lock and Arrow */}
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#2e7d32] via-[#43a047] to-[#2e7d32] hover:from-[#1b5e20] hover:to-[#2e7d32] text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-between shadow-lg shadow-emerald-900/20 hover:shadow-xl transition-all cursor-pointer"
+                  className="w-full py-3 px-6 rounded-lg bg-gradient-to-r from-[#2e7d32] via-[#43a047] to-[#2e7d32] hover:from-[#1b5e20] hover:to-[#2e7d32] text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-between shadow-md hover:shadow-lg transition-all cursor-pointer"
                 >
                   <div className="flex items-center gap-2 mx-auto">
                     <Lock className="w-4 h-4 text-white" />
