@@ -1907,7 +1907,7 @@ export default function App() {
           <div className="flex items-center space-x-2 sm:space-x-3 shrink-0 min-w-0">
             <button
               onClick={() => { setIsMobileSidebarOpen(!isMobileSidebarOpen); setIsSidebarCollapsed(false); }}
-              className="md:hidden p-2 rounded-r-lg bg-sky-50 text-sky-700 border-y border-r border-sky-200 hover:bg-sky-100 transition"
+              className="md:hidden p-1.5 text-slate-500 hover:text-slate-800 transition"
               title="Toggle Menu Sidebar"
             >
               <Menu className="w-5 h-5" />
@@ -1915,10 +1915,10 @@ export default function App() {
 
             <button
               onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-              className="hidden md:flex p-2 rounded-r-lg bg-sky-50 text-sky-700 border-y border-r border-sky-200 hover:bg-sky-100 transition items-center justify-center cursor-pointer shadow-xs"
-              title={isSidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+              className="hidden md:flex p-1.5 text-slate-500 hover:text-slate-800 transition items-center justify-center cursor-pointer"
+              title={isSidebarCollapsed ? "Expand Sidebar" : "Close Sidebar"}
             >
-              {isSidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+              <X className="w-5 h-5" />
             </button>
 
             <img src={vedantaLogo} alt="Vedanta Logo" className="h-7 sm:h-8 w-auto object-contain shrink-0" />
