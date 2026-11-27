@@ -1921,7 +1921,7 @@ export default function App() {
               <X className="w-5 h-5" />
             </button>
 
-            <img src={vedantaLogo} alt="Vedanta Logo" className="h-7 sm:h-8 w-auto object-contain shrink-0" />
+            <img src={vedantaLogo} alt="Vedanta Logo" className="h-9 sm:h-11 w-auto object-contain shrink-0" />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="badge-3d-danger text-[8px] sm:text-[9px] font-black tracking-widest uppercase px-1.5 py-0.2 font-mono shrink-0">
@@ -2327,8 +2327,8 @@ export default function App() {
           </div>
 
           {/* Bottom of Sidebar: Compact Substation Status & Quick Toggle */}
-          <div className="p-3 border-t border-sky-100 bg-sky-50/50 space-y-2">
-            {!isSidebarCollapsed ? (
+          {!isSidebarCollapsed && (
+            <div className="p-3 border-t border-sky-100 bg-sky-50/50 space-y-2">
               <div className="p-2.5 bg-white border border-sky-200 rounded-lg shadow-xs">
                 <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
                   <div className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></div>
@@ -2338,12 +2338,8 @@ export default function App() {
                   Gate scanner &amp; safety rules verified.
                 </div>
               </div>
-            ) : (
-              <div className="flex justify-center" title="11 kV Interlock Active">
-                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></div>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
         </aside>
 
         {/* Mobile Sidebar Backdrop Overlay */}
