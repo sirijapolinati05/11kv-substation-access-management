@@ -2758,7 +2758,7 @@ export default function App() {
         {/* ============================================================== */}
         {activeTab === 'badges' && (
           <div className="space-y-6">
-            <div className="bg-white border border-sky-200 p-5 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
+            <div className="bg-white border border-sky-200 p-5 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
               <div>
                 <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
                   <Contact className="w-5 h-5 text-sky-600" /> Employee QR Identity Cards
@@ -3422,7 +3422,7 @@ export default function App() {
         {/* ============================================================== */}
         {activeTab === 'authorized_engineers' && (
           <div className="space-y-6">
-            <div className="bg-white border border-sky-200 p-5 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
+            <div className="bg-white border border-sky-200 p-5 rounded-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="badge-3d-sky px-2 py-0.5 text-xs font-mono font-bold">
@@ -3449,7 +3449,7 @@ export default function App() {
               {engineers.map(eng => (
                 <div
                   key={eng.engineer_id}
-                  className="bg-white border border-sky-200 rounded-xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between relative overflow-hidden"
+                  className="bg-white border border-sky-200 rounded-lg p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between relative overflow-hidden"
                 >
                   <div className="absolute top-0 right-0 left-0 hazard-stripe h-1.5"></div>
                   <div className="mt-2 space-y-3">
