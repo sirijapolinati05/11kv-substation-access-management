@@ -2460,7 +2460,7 @@ export default function App() {
         {/* ============================================================== */}
         {activeTab === 'dashboard' && dashboard && (
           <div className="space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-sky-200 p-5 rounded-2xl shadow-sm">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-sky-200 p-5 rounded-lg shadow-sm">
               <div>
                 <div className="flex items-center gap-2">
                   <span className="badge-3d-sky text-xs uppercase font-bold tracking-widest px-2 py-0.5 font-mono">
@@ -2586,7 +2586,7 @@ export default function App() {
             </div>
 
             {/* Access Logs Table with Date-wise Audit Filter */}
-            <div className="bg-white border border-sky-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <div className="bg-white border border-sky-200 rounded-lg p-5 shadow-sm space-y-4">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
@@ -2597,7 +2597,7 @@ export default function App() {
                 
                 {/* Search & Date Filter Controls */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex items-center gap-1.5 bg-sky-50 px-2.5 py-1 rounded-xl border border-sky-200 text-xs">
+                  <div className="flex items-center gap-1.5 bg-sky-50 px-2.5 py-1 rounded-md border border-sky-200 text-xs">
                     <Clock className="w-3.5 h-3.5 text-sky-600" />
                     <span className="font-semibold text-slate-700">Filter Date:</span>
                     <input
@@ -2627,7 +2627,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-xl border border-sky-100">
+              <div className="overflow-x-auto rounded-md border border-sky-100">
                 <table className="w-full text-left text-xs text-slate-700 whitespace-nowrap">
                   <thead className="bg-sky-50 text-slate-600 font-mono text-[11px] uppercase tracking-wider border-b border-sky-200">
                     <tr>
