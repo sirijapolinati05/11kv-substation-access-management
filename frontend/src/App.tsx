@@ -365,7 +365,7 @@ export default function App() {
     setLoginError('');
     setShowStaffLoginModal(false);
     setActiveTab('admin');
-    showNotification('Logged out successfully.', 'info');
+    showNotification('Logged out successfully.', 'success');
   };
 
   // Door Scanner Terminal State (IN-Code Entry & OUT-Code Exit)
@@ -1458,19 +1458,24 @@ export default function App() {
         {/* High Voltage Danger Top Stripe */}
         <div className="hazard-stripe h-2 w-full shrink-0"></div>
 
-        {/* Global Toast for Login Screen */}
+        {/* Global Toast for Login Screen (Clean Bottom-Right Notification) */}
         {toast && (
-          <div className="fixed top-4 right-4 z-50 pointer-events-none">
+          <div className="fixed bottom-5 right-5 z-50 pointer-events-none animate-in fade-in slide-in-from-bottom-2">
             <div
-              className={`p-3 rounded-xl border shadow-2xl flex items-center gap-2.5 text-xs max-w-sm ${
+              className={`p-3.5 rounded-xl border shadow-2xl flex items-center gap-3 text-xs max-w-md ${
                 toast.type === 'success'
                   ? 'bg-emerald-600 border-emerald-400 text-white'
                   : toast.type === 'danger'
                   ? 'bg-rose-600 border-rose-400 text-white'
+                  : toast.type === 'warning'
+                  ? 'bg-amber-600 border-amber-300 text-white'
                   : 'bg-sky-900 border-sky-700 text-white'
               }`}
             >
-              <Zap className="w-4 h-4 shrink-0" />
+              {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 shrink-0" />}
+              {toast.type === 'danger' && <AlertTriangle className="w-5 h-5 shrink-0" />}
+              {toast.type === 'warning' && <AlertTriangle className="w-5 h-5 shrink-0" />}
+              {toast.type === 'info' && <CheckCircle2 className="w-5 h-5 shrink-0" />}
               <span className="font-semibold">{toast.message}</span>
             </div>
           </div>
