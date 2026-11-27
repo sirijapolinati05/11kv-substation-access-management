@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import vedantaLogo from './vedanta_logo.png';
 import { Html5Qrcode } from 'html5-qrcode';
 import { 
   Zap,
@@ -1465,8 +1466,8 @@ export default function App() {
         {/* Compact Top Navbar */}
         <header className="bg-white/95 backdrop-blur-md border-b border-sky-200 px-4 sm:px-6 py-2.5 flex items-center justify-between shrink-0 shadow-sm">
           <div className="flex items-center gap-2.5">
-            <div className="bg-amber-500/10 border border-amber-500/30 p-1.5 rounded-lg text-amber-500 shadow-sm">
-              <Zap className="w-5 h-5 animate-pulse" />
+            <div className="bg-white border border-sky-200 p-1 rounded-lg shadow-sm flex items-center justify-center shrink-0">
+              <img src={vedantaLogo} alt="Vedanta Logo" className="h-7 w-auto object-contain" />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
@@ -1773,8 +1774,8 @@ export default function App() {
               </button>
 
               <div className="flex items-center gap-2 mb-1.5">
-                <div className="p-2 rounded-lg bg-sky-100 text-sky-700 border border-sky-200 shadow-sm">
-                  <Shield className="w-4 h-4" />
+                <div className="p-1 rounded-lg bg-white border border-sky-200 shadow-sm flex items-center justify-center">
+                  <img src={vedantaLogo} alt="Vedanta Logo" className="h-6 w-auto object-contain" />
                 </div>
                 <div>
                   <h3 className="text-base font-black text-slate-900">Substation Management Login</h3>
@@ -1920,8 +1921,8 @@ export default function App() {
               {isSidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
             </button>
 
-            <div className="bg-amber-500/10 border border-amber-500/30 p-1.5 sm:p-2 rounded-xl text-amber-500 shadow-sm shrink-0">
-              <Zap className="w-4 h-4 sm:w-5 sm:h-5 animate-pulse" />
+            <div className="bg-white border border-sky-200 p-1 sm:p-1.5 rounded-lg shadow-sm shrink-0 flex items-center justify-center">
+              <img src={vedantaLogo} alt="Vedanta Logo" className="h-6 sm:h-7 w-auto object-contain" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
