@@ -877,11 +877,13 @@ export default function App() {
     }
   };
 
-  // Export CSV (Date-wise logs)
+  // Export CSV (Date-wise logs or template if empty)
   const exportCSV = () => {
-    if (!dashboard || dashboard.logs.length === 0) return;
     const headers = ['Permit ID', 'Date', 'Emp ID', 'Emp Name', 'Dept', 'Purpose', 'Notes', 'Engineer', 'Engineer Status', 'IN-Code', 'Login / Entry Time', 'OUT-Code', 'Logout / Exit Time', 'Gate Status'];
-    const rows = dashboard.logs.map(l => {
+    const logs = dashboard?.logs || [];
+    
+    // If no logs, download the CSV template with header
+    const rows = logs.length > 0 ? logs.map(l => {
       const dateStr = l.entry_time ? new Date(l.entry_time).toLocaleDateString() : l.created_at ? new Date(l.created_at).toLocaleDateString() : 'N/A';
       return [
         l.id,
@@ -899,15 +901,20 @@ export default function App() {
         `"${l.exit_time ? new Date(l.exit_time).toLocaleString() : ''}"`,
         l.security_status
       ];
-    });
+    }) : [];
+
     const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `11kV_Substation_Access_Logs_${new Date().toISOString().slice(0, 10)}.csv`);
+    const fileName = logs.length > 0
+      ? `11kV_Substation_Access_Logs_${new Date().toISOString().slice(0, 10)}.csv`
+      : `11kV_Substation_Access_Template.csv`;
+    link.setAttribute('download', fileName);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    showNotification(logs.length > 0 ? 'Exported access logs successfully' : 'Downloaded access logs CSV template', 'info');
   };
 
   // Standalone Mobile Form View (When employee scans Station QR code with their mobile phone)
@@ -2457,7 +2464,8 @@ export default function App() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={exportCSV}
-                  className="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-semibold flex items-center gap-2 transition shadow-sm"
+                  className="px-3.5 py-2 rounded-none bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 text-xs font-semibold flex items-center gap-2 transition shadow-sm cursor-pointer"
+                  title="Download CSV report (or template if empty)"
                 >
                   <FileSpreadsheet className="w-4 h-4 text-sky-600" /> Export CSV
                 </button>
