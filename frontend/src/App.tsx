@@ -2145,20 +2145,20 @@ export default function App() {
                       loadStaff();
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs transition relative cursor-pointer ${
+                    className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2' : 'gap-3 px-3 py-2.5'} rounded-lg font-bold text-xs transition relative cursor-pointer ${
                       activeTab === 'admin' && adminStaffRoleFilter === 'all'
-                        ? 'btn-3d-primary text-white shadow-md'
-                        : 'text-slate-700 hover:bg-sky-50 hover:text-sky-900'
+                        ? 'bg-sky-50 text-sky-800 border border-sky-300 shadow-xs'
+                        : 'text-slate-600 hover:bg-sky-50/70 hover:text-sky-800'
                     }`}
                     title="All Personnel"
                   >
-                    <div className={`p-1.5 rounded-lg shrink-0 ${activeTab === 'admin' && adminStaffRoleFilter === 'all' ? 'bg-white/20' : 'bg-purple-100 text-purple-700'}`}>
+                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'admin' && adminStaffRoleFilter === 'all' ? 'bg-sky-600 text-white shadow-xs' : 'bg-purple-100 text-purple-700'}`}>
                       <Users className="w-4 h-4" />
                     </div>
                     {!isSidebarCollapsed && (
                       <div className="text-left flex-1 min-w-0">
                         <div className="truncate">All Staff Records</div>
-                        <div className={`text-[10px] font-normal truncate ${activeTab === 'admin' && adminStaffRoleFilter === 'all' ? 'text-sky-100' : 'text-slate-400'}`}>
+                        <div className={`text-[10px] font-normal truncate ${activeTab === 'admin' && adminStaffRoleFilter === 'all' ? 'text-sky-600 font-medium' : 'text-slate-400'}`}>
                           {staffList.length} Total Personnel
                         </div>
                       </div>
@@ -2174,20 +2174,20 @@ export default function App() {
                       loadStaff();
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold text-xs transition relative cursor-pointer ${
+                    className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2' : 'gap-3 px-3 py-2.5'} rounded-lg font-bold text-xs transition relative cursor-pointer ${
                       activeTab === 'admin' && adminStaffRoleFilter === 'supervisor'
-                        ? 'btn-3d-primary text-white shadow-md'
-                        : 'text-slate-700 hover:bg-sky-50 hover:text-sky-900'
+                        ? 'bg-sky-50 text-sky-800 border border-sky-300 shadow-xs'
+                        : 'text-slate-600 hover:bg-sky-50/70 hover:text-sky-800'
                     }`}
                     title="Supervisors Management"
                   >
-                    <div className={`p-1.5 rounded-lg shrink-0 ${activeTab === 'admin' && adminStaffRoleFilter === 'supervisor' ? 'bg-white/20' : 'bg-sky-100 text-sky-700'}`}>
+                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'admin' && adminStaffRoleFilter === 'supervisor' ? 'bg-sky-600 text-white shadow-xs' : 'bg-sky-100 text-sky-700'}`}>
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     {!isSidebarCollapsed && (
                       <div className="text-left flex-1 min-w-0">
                         <div className="truncate">Supervisors</div>
-                        <div className={`text-[10px] font-normal truncate ${activeTab === 'admin' && adminStaffRoleFilter === 'supervisor' ? 'text-sky-100' : 'text-slate-400'}`}>
+                        <div className={`text-[10px] font-normal truncate ${activeTab === 'admin' && adminStaffRoleFilter === 'supervisor' ? 'text-sky-600 font-medium' : 'text-slate-400'}`}>
                           {staffList.filter(s => s.role === 'supervisor').length} Supervisors Active
                         </div>
                       </div>
@@ -2215,14 +2215,14 @@ export default function App() {
                       loadEngineerRequests();
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-xs transition relative cursor-pointer ${
+                    className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2' : 'gap-3 px-3 py-2'} rounded-lg font-bold text-xs transition relative cursor-pointer ${
                       activeTab === 'engineer'
-                        ? 'btn-3d-primary text-white shadow-md'
-                        : 'text-slate-700 hover:bg-sky-50 hover:text-sky-900'
+                        ? 'bg-sky-50 text-sky-800 border border-sky-300 shadow-xs'
+                        : 'text-slate-600 hover:bg-sky-50/70 hover:text-sky-800'
                     }`}
                     title="Supervisor Approvals"
                   >
-                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'engineer' ? 'bg-white/20' : 'bg-sky-100 text-sky-700'}`}>
+                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'engineer' ? 'bg-sky-600 text-white shadow-xs' : 'bg-sky-100 text-sky-700'}`}>
                       <UserCheck className="w-4 h-4" />
                     </div>
                     {!isSidebarCollapsed && (
@@ -2235,7 +2235,7 @@ export default function App() {
                             </span>
                           )}
                         </div>
-                        <div className={`text-[10px] font-normal truncate ${activeTab === 'engineer' ? 'text-sky-100' : 'text-slate-400'}`}>
+                        <div className={`text-[10px] font-normal truncate ${activeTab === 'engineer' ? 'text-sky-600 font-medium' : 'text-slate-400'}`}>
                           Work Permit Sign-off
                         </div>
                       </div>
@@ -2249,20 +2249,20 @@ export default function App() {
                       loadDashboard();
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-xs transition relative cursor-pointer ${
+                    className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2' : 'gap-3 px-3 py-2'} rounded-lg font-bold text-xs transition relative cursor-pointer ${
                       activeTab === 'dashboard'
-                        ? 'btn-3d-primary text-white shadow-md'
-                        : 'text-slate-700 hover:bg-sky-50 hover:text-sky-900'
+                        ? 'bg-sky-50 text-sky-800 border border-sky-300 shadow-xs'
+                        : 'text-slate-600 hover:bg-sky-50/70 hover:text-sky-800'
                     }`}
                     title="Supervisor Analytics"
                   >
-                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'dashboard' ? 'bg-white/20' : 'bg-amber-100 text-amber-700'}`}>
+                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'dashboard' ? 'bg-sky-600 text-white shadow-xs' : 'bg-amber-100 text-amber-700'}`}>
                       <Activity className="w-4 h-4" />
                     </div>
                     {!isSidebarCollapsed && (
                       <div className="text-left flex-1 min-w-0">
                         <div className="truncate">Supervisor Analytics</div>
-                        <div className={`text-[10px] font-normal truncate ${activeTab === 'dashboard' ? 'text-sky-100' : 'text-slate-400'}`}>
+                        <div className={`text-[10px] font-normal truncate ${activeTab === 'dashboard' ? 'text-sky-600 font-medium' : 'text-slate-400'}`}>
                           KPIs &amp; Shift Stats
                         </div>
                       </div>
@@ -2275,20 +2275,20 @@ export default function App() {
                       setActiveTab('badges');
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-xs transition relative cursor-pointer ${
+                    className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2' : 'gap-3 px-3 py-2'} rounded-lg font-bold text-xs transition relative cursor-pointer ${
                       activeTab === 'badges'
-                        ? 'btn-3d-primary text-white shadow-md'
-                        : 'text-slate-700 hover:bg-sky-50 hover:text-sky-900'
+                        ? 'bg-sky-50 text-sky-800 border border-sky-300 shadow-xs'
+                        : 'text-slate-600 hover:bg-sky-50/70 hover:text-sky-800'
                     }`}
                     title="Employee ID Badges"
                   >
-                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'badges' ? 'bg-white/20' : 'bg-sky-100 text-sky-700'}`}>
+                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'badges' ? 'bg-sky-600 text-white shadow-xs' : 'bg-sky-100 text-sky-700'}`}>
                       <Contact className="w-4 h-4" />
                     </div>
                     {!isSidebarCollapsed && (
                       <div className="text-left flex-1 min-w-0">
                         <div className="truncate">ID Badges &amp; QR</div>
-                        <div className={`text-[10px] font-normal truncate ${activeTab === 'badges' ? 'text-sky-100' : 'text-slate-400'}`}>
+                        <div className={`text-[10px] font-normal truncate ${activeTab === 'badges' ? 'text-sky-600 font-medium' : 'text-slate-400'}`}>
                           Employee Access Cards
                         </div>
                       </div>
@@ -2302,20 +2302,20 @@ export default function App() {
                       loadEngineers();
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-xs transition relative cursor-pointer ${
+                    className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2' : 'gap-3 px-3 py-2'} rounded-lg font-bold text-xs transition relative cursor-pointer ${
                       activeTab === 'authorized_engineers'
-                        ? 'btn-3d-primary text-white shadow-md'
-                        : 'text-slate-700 hover:bg-sky-50 hover:text-sky-900'
+                        ? 'bg-sky-50 text-sky-800 border border-sky-300 shadow-xs'
+                        : 'text-slate-600 hover:bg-sky-50/70 hover:text-sky-800'
                     }`}
                     title="Authorized Engineers"
                   >
-                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'authorized_engineers' ? 'bg-white/20' : 'bg-emerald-100 text-emerald-700'}`}>
+                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'authorized_engineers' ? 'bg-sky-600 text-white shadow-xs' : 'bg-emerald-100 text-emerald-700'}`}>
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     {!isSidebarCollapsed && (
                       <div className="text-left flex-1 min-w-0">
                         <div className="truncate">Authorized Engineers</div>
-                        <div className={`text-[10px] font-normal truncate ${activeTab === 'authorized_engineers' ? 'text-sky-100' : 'text-slate-400'}`}>
+                        <div className={`text-[10px] font-normal truncate ${activeTab === 'authorized_engineers' ? 'text-sky-600 font-medium' : 'text-slate-400'}`}>
                           Permit Authorities
                         </div>
                       </div>
