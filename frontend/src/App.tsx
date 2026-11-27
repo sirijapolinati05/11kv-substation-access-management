@@ -1464,9 +1464,9 @@ export default function App() {
         )}
 
         {/* Compact Top Navbar */}
-        <header className="bg-white/95 backdrop-blur-md border-b border-sky-200 px-4 sm:px-6 py-2.5 flex items-center justify-between shrink-0 shadow-sm">
+        <header className="kiosk-header bg-white/95 backdrop-blur-md border-b border-sky-200 px-4 sm:px-6 py-1.5 sm:py-2 flex items-center justify-between shrink-0 shadow-sm">
           <div className="flex items-center gap-3">
-            <img src={vedantaLogo} alt="Vedanta Logo" className="h-10 sm:h-12 w-auto object-contain shrink-0" />
+            <img src={vedantaLogo} alt="Vedanta Logo" className="h-8 sm:h-10 w-auto object-contain shrink-0" />
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="badge-3d-danger text-[8px] font-black tracking-widest uppercase px-1.5 py-0.2 font-mono">
@@ -1477,7 +1477,7 @@ export default function App() {
                   Substation Interlock Active
                 </span>
               </div>
-              <h1 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-xs sm:text-sm font-bold text-slate-900 tracking-tight leading-tight">
                 11 kV Electrical Room Access Management
               </h1>
             </div>
@@ -1486,35 +1486,35 @@ export default function App() {
         </header>
 
         {/* Main Center Area: Compact Centered Card that guarantees NO SCROLL */}
-        <main className="flex-1 w-full max-w-md mx-auto px-4 py-2 sm:py-4 flex flex-col items-center justify-center min-h-0">
+        <main className="flex-1 w-full max-w-sm sm:max-w-md mx-auto px-3 sm:px-4 py-1 sm:py-3 flex flex-col items-center justify-center min-h-0 overflow-y-auto">
           
           {/* Centered Compact Employee QR Card */}
-          <div className="w-full bg-white text-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg border border-sky-300 card-3d flex flex-col items-center text-center">
+          <div className="kiosk-card w-full bg-white text-slate-800 rounded-xl p-3 sm:p-4 shadow-lg border border-sky-300 card-3d flex flex-col items-center text-center">
             
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold uppercase tracking-wider mb-1">
-              <QrCode className="w-3.5 h-3.5 text-sky-600 animate-pulse" /> 11 kV Substation Access Kiosk
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-0.5">
+              <QrCode className="w-3 h-3 text-sky-600 animate-pulse" /> 11 kV Substation Access Kiosk
             </div>
 
-            <h2 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
+            <h2 className="text-sm sm:text-base font-black text-slate-900 tracking-tight">
               Scan to Request Entry
             </h2>
-            <p className="text-[11px] text-slate-500 mt-0.5 max-w-xs">
+            <p className="text-[10px] sm:text-[11px] text-slate-500 max-w-xs">
               Scan QR code with your phone camera to open access form
             </p>
 
             {/* Compact Station QR Canvas */}
-            <div className="my-2.5 p-2.5 bg-gradient-to-b from-sky-50 to-white rounded-xl border border-dashed border-sky-300 shadow-inner flex flex-col items-center">
-              <div className="p-1.5 bg-white rounded-lg shadow-sm border border-slate-200">
-                <canvas ref={loginStationQRRef} className="w-40 h-40 sm:w-44 sm:h-44 rounded-md block" />
+            <div className="kiosk-qr-container my-1.5 sm:my-2 p-1.5 sm:p-2 bg-gradient-to-b from-sky-50 to-white rounded-lg border border-dashed border-sky-300 shadow-inner flex flex-col items-center">
+              <div className="p-1 bg-white rounded-md shadow-sm border border-slate-200">
+                <canvas ref={loginStationQRRef} className="kiosk-qr-canvas w-28 h-28 sm:w-32 sm:h-32 rounded block" />
               </div>
-              <div className="mt-1.5 flex items-center gap-1.5 text-[10px] font-semibold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
+              <div className="mt-1 flex items-center gap-1 text-[9px] sm:text-[10px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
                 <span>11 kV Digital Gate Pass Portal</span>
               </div>
             </div>
 
             {/* Compact Steps */}
-            <div className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-left space-y-1 text-[11px] text-slate-600 mb-1.5">
+            <div className="kiosk-steps w-full bg-slate-50 border border-slate-200 rounded-lg p-1.5 sm:p-2 text-left space-y-0.5 sm:space-y-1 text-[10px] sm:text-[11px] text-slate-600 mb-1">
               <div className="flex items-center gap-1.5">
                 <span className="w-3.5 h-3.5 rounded-full bg-sky-600 text-white flex items-center justify-center font-bold text-[8px] shrink-0">1</span>
                 <span>Scan QR with phone camera</span>
@@ -1531,24 +1531,24 @@ export default function App() {
           </div>
 
           {/* Action buttons underneath the QR Card */}
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
             <button
               onClick={() => { setShowDoorScannerModal(true); setDoorScanResult(null); setDoorScannerCodeInput(''); setDoorScannerMode('IN'); }}
-              className="px-3.5 py-2 btn-3d-success text-white text-xs font-bold flex items-center gap-1.5 rounded-xl shadow-md transition cursor-pointer"
+              className="kiosk-btn px-3 py-1.5 btn-3d-success text-white text-xs font-bold flex items-center gap-1.5 rounded-lg shadow-md transition cursor-pointer"
               title="11 kV Room Physical Door Scanner (IN / OUT)"
             >
-              <QrCode className="w-4 h-4 text-white" />
+              <QrCode className="w-3.5 h-3.5 text-white" />
               <span>11 kV Room Door Scanner (IN / OUT)</span>
             </button>
             <button
               onClick={() => { setShowStaffLoginModal(true); setLoginError(''); }}
-              className="px-3.5 py-2 btn-3d-primary text-white text-xs font-bold flex items-center gap-1.5 rounded-xl shadow-md transition border border-sky-400 cursor-pointer"
+              className="kiosk-btn px-3 py-1.5 btn-3d-primary text-white text-xs font-bold flex items-center gap-1.5 rounded-lg shadow-md transition border border-sky-400 cursor-pointer"
             >
-              <KeyRound className="w-4 h-4 text-white" />
+              <KeyRound className="w-3.5 h-3.5 text-white" />
               <span>Admin &amp; Staff Login</span>
             </button>
           </div>
-          <span className="text-[10px] text-slate-500 mt-1 font-medium text-center">
+          <span className="text-[9px] sm:text-[10px] text-slate-500 mt-1 font-medium text-center">
             Technicians punch their approved IN-Code to enter and OUT-Code to exit &amp; logout.
           </span>
         </main>

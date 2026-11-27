@@ -337,6 +337,45 @@ html, body {
   }
 }
 
+/* Laptop Viewport Height & Width Responsive Optimization */
+@media (max-height: 800px) {
+  .kiosk-card {
+    padding: 0.75rem 1rem !important;
+  }
+  .kiosk-qr-container {
+    padding: 0.35rem !important;
+    margin-top: 0.35rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+  .kiosk-qr-canvas {
+    width: 120px !important;
+    height: 120px !important;
+  }
+  .kiosk-steps {
+    padding: 0.35rem 0.5rem !important;
+    margin-bottom: 0.35rem !important;
+    font-size: 10px !important;
+  }
+  .kiosk-btn {
+    padding: 0.35rem 0.75rem !important;
+    font-size: 11px !important;
+  }
+  .kiosk-header {
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+}
+
+@media (max-height: 680px) {
+  .kiosk-qr-canvas {
+    width: 100px !important;
+    height: 100px !important;
+  }
+  .kiosk-steps {
+    display: none !important;
+  }
+}
+
 /* Print optimizations for ID Badges & Access Slips */
 @media print {
   header, footer, nav, button {
