@@ -259,12 +259,19 @@ export default function App() {
       return;
     }
 
+    // Auto-detect role from credentials:
+    // If username is admin, admin email, adm-*, or password is admin password -> 'admin', else default to 'supervisor'
+    const lowerUser = username.toLowerCase();
+    const isAdminUser = ['admin', 'admin@substation.gov', 'admin@substation.gov.in', 'adm-001', 'administrator'].includes(lowerUser) || lowerUser.startsWith('adm');
+    const isAdminPwd = ['admin123', 'admin', 'password', '9999'].includes(pwd);
+    const detectedRole = (isAdminUser || isAdminPwd) ? 'admin' : 'supervisor';
+
     try {
       const res = await apiFetch('/api/auth/staff-login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          role: '',
+          role: detectedRole,
           username_or_email: username,
           password: pwd
         })
@@ -317,9 +324,6 @@ export default function App() {
     }
 
     // Local fallback in case backend is offline
-    const lowerUser = username.toLowerCase();
-    const isAdminUser = ['admin', 'admin@substation.gov', 'admin@substation.gov.in', 'adm-001', 'administrator'].includes(lowerUser);
-    const isAdminPwd = ['admin123', 'admin', 'password', '9999'].includes(pwd);
     if (isAdminUser && isAdminPwd) {
       setCurrentUserRole('admin');
       localStorage.setItem('substation_user_role', 'admin');
