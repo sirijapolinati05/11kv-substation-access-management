@@ -79,11 +79,22 @@ export default function App() {
   const [showStaffLoginModal, setShowStaffLoginModal] = useState(false);
   const [loginError, setLoginError] = useState('');
 
-  const [activeTab, setActiveTab] = useState<'engineer' | 'dashboard' | 'badges' | 'authorized_engineers' | 'admin'>('admin');
+  const [activeTab, setActiveTab] = useState<'engineer' | 'dashboard' | 'badges' | 'authorized_engineers' | 'admin'>(() => {
+    const savedRole = localStorage.getItem('substation_user_role');
+    const savedTab = localStorage.getItem('substation_active_tab') as any;
+    if (savedTab && ['engineer', 'dashboard', 'badges', 'authorized_engineers', 'admin'].includes(savedTab)) {
+      return savedTab;
+    }
+    return savedRole === 'supervisor' ? 'engineer' : 'admin';
+  });
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'danger' | 'warning' | 'info' } | null>(null);
 
   // Scan & Request state
   const [employees, setEmployees] = useState<Employee[]>([]);
+  // Save activeTab to localStorage so page refresh preserves or defaults appropriately
+  useEffect(() => {
+    localStorage.setItem('substation_active_tab', activeTab);
+  }, [activeTab]);
   const [engineers, setEngineers] = useState<Engineer[]>([]);
   const [scanInput, setScanInput] = useState('');
   const [selectedEmp, setSelectedEmp] = useState<Employee | null>(null);

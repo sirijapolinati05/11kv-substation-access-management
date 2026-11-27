@@ -96,12 +96,10 @@ html, body {
               0 0.5px 0 #e11d48;
 }
 
-/* 3D Bulged Sky-Blue KPI & Stat Cards with Distinct Top Border */
+/* 3D Bulged Sky-Blue KPI & Stat Cards with Matching 1px Sky Border All Around */
 .stat-card-3d-sky {
   background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
   border: 1px solid #7dd3fc;
-  border-top: 3.5px solid #0284c7;
-  border-bottom-color: #38bdf8;
   border-radius: 8px;
   box-shadow: 0 4px 6px -1px rgba(2, 132, 199, 0.15),
               0 2px 4px -1px rgba(2, 132, 199, 0.1),
@@ -113,7 +111,7 @@ html, body {
 .stat-card-3d-sky:hover {
   transform: translateY(-2px);
   background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%);
-  border-top: 3.5px solid #0369a1;
+  border: 1px solid #38bdf8;
   box-shadow: 0 6px 10px -1px rgba(2, 132, 199, 0.25),
               inset 0 1px 0 rgba(255, 255, 255, 1),
               0 3.5px 0 #0369a1;
