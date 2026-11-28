@@ -188,7 +188,8 @@ def request_access(req: schemas.AccessRequestCreate, db: Session = Depends(get_d
     if existing_pending:
         return {
             "success": True,
-            "message": f"Access Request #{existing_pending.id} is already pending supervisor review.",
+            "already_submitted": True,
+            "message": f"Request already submitted! Permit #{existing_pending.id} is pending supervisor approval.",
             "log_id": existing_pending.id,
             "permit": schemas.AccessLogResponse.from_orm(existing_pending)
         }

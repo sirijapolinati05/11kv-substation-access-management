@@ -808,7 +808,11 @@ export default function App() {
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        showNotification(data.message, 'success');
+        if (data.already_submitted) {
+          showNotification(data.message || 'Request already submitted! Please wait for supervisor approval.', 'warning');
+        } else {
+          showNotification(data.message, 'success');
+        }
         if (data.permit) {
           setSubmittedPermit(data.permit);
         } else {
@@ -1456,6 +1460,12 @@ export default function App() {
             </div>
 
             {/* Status alerts if any */}
+            {submittedPermit && submittedPermit.engineer_status === 'PENDING' && (
+              <div className="p-3 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                <span className="font-semibold">Notice: You have already submitted Permit #{submittedPermit.id}. It is currently pending supervisor approval.</span>
+              </div>
+            )}
             {selectedEmp && !selectedEmp.authorized_11kv && (
               <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
