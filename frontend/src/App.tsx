@@ -2832,14 +2832,13 @@ export default function App() {
                             <th className="p-3 whitespace-nowrap">Engineer Approval</th>
                             <th className="p-3 whitespace-nowrap">Login / Entry Time</th>
                             <th className="p-3 whitespace-nowrap">Logout / Exit Time</th>
-                            <th className="p-3 whitespace-nowrap">Gate Officer</th>
                             <th className="p-3 whitespace-nowrap">Status</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-sky-100">
                           {paginatedLogs.length === 0 ? (
                             <tr>
-                              <td colSpan={11} className="p-8 text-center text-slate-400">
+                              <td colSpan={10} className="p-8 text-center text-slate-400">
                                 No substation access records found matching the filter criteria.
                               </td>
                             </tr>
@@ -2907,7 +2906,6 @@ export default function App() {
                                       '--'
                                     )}
                                   </td>
-                                  <td className="p-3 text-slate-500 whitespace-nowrap">{log.security_officer || '--'}</td>
                                   <td className="p-3 whitespace-nowrap">
                                     <span
                                       className={`px-2 py-0.5 text-[10px] font-bold inline-block ${
@@ -2931,7 +2929,7 @@ export default function App() {
                       </table>
                     </div>
 
-                    {/* Pagination Controls - 15 Rows per page */}
+                    {/* Pagination Controls - 15 Rows per page with Circular Page Numbers */}
                     <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-sky-100 text-xs text-slate-600">
                       <div className="flex items-center gap-2">
                         <span>
@@ -2941,88 +2939,53 @@ export default function App() {
                         </span>
                       </div>
 
-                      {totalPages > 1 && (
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => setLogCurrentPage(1)}
-                            disabled={activePage === 1}
-                            className={`p-1.5 rounded border text-xs transition ${
-                              activePage === 1
-                                ? 'border-slate-200 text-slate-300 cursor-not-allowed bg-slate-50'
-                                : 'border-sky-200 text-slate-700 hover:bg-sky-50 hover:border-sky-300'
-                            }`}
-                            title="First Page"
-                          >
-                            <ChevronFirst className="w-3.5 h-3.5" />
-                          </button>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setLogCurrentPage(prev => Math.max(prev - 1, 1))}
+                          disabled={activePage === 1}
+                          className={`w-7 h-7 rounded-full border text-xs font-medium transition flex items-center justify-center ${
+                            activePage === 1
+                              ? 'border-slate-200 text-slate-300 cursor-not-allowed bg-slate-50'
+                              : 'border-sky-200 text-slate-700 hover:bg-sky-50 hover:border-sky-300'
+                          }`}
+                          title="Previous Page"
+                        >
+                          <ChevronLeft className="w-3.5 h-3.5" />
+                        </button>
 
-                          <button
-                            type="button"
-                            onClick={() => setLogCurrentPage(prev => Math.max(prev - 1, 1))}
-                            disabled={activePage === 1}
-                            className={`px-2.5 py-1 rounded border text-xs font-medium transition flex items-center gap-1 ${
-                              activePage === 1
-                                ? 'border-slate-200 text-slate-300 cursor-not-allowed bg-slate-50'
-                                : 'border-sky-200 text-slate-700 hover:bg-sky-50 hover:border-sky-300'
-                            }`}
-                          >
-                            <ChevronLeft className="w-3.5 h-3.5" /> Previous
-                          </button>
-
-                          {/* Page Numbers */}
-                          <div className="flex items-center gap-1 px-1">
-                            {Array.from({ length: totalPages }, (_, i) => i + 1)
-                              .filter(p => p === 1 || p === totalPages || Math.abs(p - activePage) <= 1)
-                              .map((pageNum, idx, arr) => {
-                                const showEllipsis = idx > 0 && pageNum - arr[idx - 1] > 1;
-                                return (
-                                  <React.Fragment key={pageNum}>
-                                    {showEllipsis && <span className="px-1 text-slate-400">...</span>}
-                                    <button
-                                      type="button"
-                                      onClick={() => setLogCurrentPage(pageNum)}
-                                      className={`w-7 h-7 rounded text-xs font-bold transition ${
-                                        pageNum === activePage
-                                          ? 'bg-[#003366] text-white shadow-sm'
-                                          : 'hover:bg-sky-50 text-slate-700 border border-transparent hover:border-sky-200'
-                                      }`}
-                                    >
-                                      {pageNum}
-                                    </button>
-                                  </React.Fragment>
-                                );
-                              })}
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() => setLogCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                            disabled={activePage === totalPages}
-                            className={`px-2.5 py-1 rounded border text-xs font-medium transition flex items-center gap-1 ${
-                              activePage === totalPages
-                                ? 'border-slate-200 text-slate-300 cursor-not-allowed bg-slate-50'
-                                : 'border-sky-200 text-slate-700 hover:bg-sky-50 hover:border-sky-300'
-                            }`}
-                          >
-                            Next <ChevronRight className="w-3.5 h-3.5" />
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() => setLogCurrentPage(totalPages)}
-                            disabled={activePage === totalPages}
-                            className={`p-1.5 rounded border text-xs transition ${
-                              activePage === totalPages
-                                ? 'border-slate-200 text-slate-300 cursor-not-allowed bg-slate-50'
-                                : 'border-sky-200 text-slate-700 hover:bg-sky-50 hover:border-sky-300'
-                            }`}
-                            title="Last Page"
-                          >
-                            <ChevronLast className="w-3.5 h-3.5" />
-                          </button>
+                        {/* Circular Page Numbers (1, 2, 3...) */}
+                        <div className="flex items-center gap-1.5 px-1">
+                          {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNum => (
+                            <button
+                              key={pageNum}
+                              type="button"
+                              onClick={() => setLogCurrentPage(pageNum)}
+                              className={`w-7 h-7 rounded-full text-xs font-bold transition flex items-center justify-center cursor-pointer ${
+                                pageNum === activePage
+                                  ? 'bg-[#003366] text-white shadow-sm ring-2 ring-sky-300'
+                                  : 'hover:bg-sky-100 text-slate-700 border border-slate-200 hover:border-sky-300 bg-white'
+                              }`}
+                            >
+                              {pageNum}
+                            </button>
+                          ))}
                         </div>
-                      )}
+
+                        <button
+                          type="button"
+                          onClick={() => setLogCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                          disabled={activePage === totalPages}
+                          className={`w-7 h-7 rounded-full border text-xs font-medium transition flex items-center justify-center ${
+                            activePage === totalPages
+                              ? 'border-slate-200 text-slate-300 cursor-not-allowed bg-slate-50'
+                              : 'border-sky-200 text-slate-700 hover:bg-sky-50 hover:border-sky-300'
+                          }`}
+                          title="Next Page"
+                        >
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
                   </>
                 );
