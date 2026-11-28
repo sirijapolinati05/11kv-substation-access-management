@@ -2604,11 +2604,11 @@ export default function App() {
                 </div>
                 
                 {/* Search & Date Filter Controls with Custom Styled Calendar Picker */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="relative" ref={calendarRef}>
-                    <div className="flex items-center gap-1.5 bg-sky-50 px-2.5 py-1.5 rounded-lg border border-sky-200 text-xs shadow-sm">
-                      <CalendarIcon className="w-4 h-4 text-[#003366]" />
-                      <span className="font-semibold text-slate-700">Filter Date:</span>
+                <div className="flex flex-row items-center gap-2 flex-nowrap">
+                  <div className="relative shrink-0" ref={calendarRef}>
+                    <div className="flex items-center gap-1.5 bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200 text-xs shadow-sm h-8">
+                      <CalendarIcon className="w-3.5 h-3.5 text-[#003366] shrink-0" />
+                      <span className="font-semibold text-slate-700 whitespace-nowrap text-[11px]">Filter Date:</span>
                       
                       <button
                         type="button"
@@ -2619,14 +2619,14 @@ export default function App() {
                           }
                           setShowCalendarPicker(!showCalendarPicker);
                         }}
-                        className="bg-white hover:bg-sky-50/80 border border-slate-300 rounded px-2.5 py-1 text-xs text-slate-800 font-mono font-medium flex items-center gap-1.5 transition cursor-pointer shadow-inner"
+                        className="bg-white hover:bg-sky-50/80 border border-slate-300 rounded px-2 py-0.5 text-[11px] text-slate-800 font-mono font-medium flex items-center gap-1 transition cursor-pointer shadow-inner whitespace-nowrap"
                       >
                         {logDateFilter ? (
                           <span className="text-[#003366] font-bold">{logDateFilter}</span>
                         ) : (
-                          <span className="text-slate-400">Select Date (DD/MM/YYYY)</span>
+                          <span className="text-slate-400">DD/MM/YYYY</span>
                         )}
-                        <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                        <ChevronDown className="w-3 h-3 text-slate-500" />
                       </button>
 
                       {logDateFilter && (
@@ -2635,7 +2635,7 @@ export default function App() {
                             setLogDateFilter('');
                             setLogCurrentPage(1);
                           }}
-                          className="w-5 h-5 flex items-center justify-center text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-full transition font-bold"
+                          className="w-4 h-4 flex items-center justify-center text-[10px] text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-full transition font-bold"
                           title="Clear Date Filter"
                         >
                           ✕
@@ -2643,24 +2643,24 @@ export default function App() {
                       )}
                     </div>
 
-                    {/* Custom Styled Calendar Dropdown / Modal */}
+                    {/* Custom Compact Styled Calendar Dropdown */}
                     {showCalendarPicker && (
-                      <div className="absolute right-0 mt-2 z-50 bg-white border border-sky-200 rounded-xl shadow-2xl p-4 w-72 text-slate-800 animate-in fade-in duration-150">
+                      <div className="absolute right-0 mt-1.5 z-50 bg-white border border-sky-200 rounded-xl shadow-2xl p-3 w-56 text-slate-800 animate-in fade-in duration-150">
                         {/* Month & Year Header with Controls */}
-                        <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                        <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
                           <button
                             type="button"
                             onClick={() => {
                               setCalendarViewDate(new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() - 1, 1));
                             }}
-                            className="p-1 hover:bg-sky-100 rounded-lg text-slate-600 transition"
+                            className="p-1 hover:bg-sky-100 rounded-md text-slate-600 transition"
                             title="Previous Month"
                           >
-                            <ChevronLeft className="w-4 h-4" />
+                            <ChevronLeft className="w-3.5 h-3.5" />
                           </button>
                           
-                          <div className="font-bold text-sm text-[#003366]">
-                            {calendarViewDate.toLocaleDateString([], { month: 'long', year: 'numeric' })}
+                          <div className="font-bold text-xs text-[#003366]">
+                            {calendarViewDate.toLocaleDateString([], { month: 'short', year: 'numeric' })}
                           </div>
 
                           <button
@@ -2668,15 +2668,15 @@ export default function App() {
                             onClick={() => {
                               setCalendarViewDate(new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() + 1, 1));
                             }}
-                            className="p-1 hover:bg-sky-100 rounded-lg text-slate-600 transition"
+                            className="p-1 hover:bg-sky-100 rounded-md text-slate-600 transition"
                             title="Next Month"
                           >
-                            <ChevronRight className="w-4 h-4" />
+                            <ChevronRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
 
                         {/* Weekday Names */}
-                        <div className="grid grid-cols-7 gap-1 text-center font-bold text-[11px] text-slate-400 mb-2 font-mono">
+                        <div className="grid grid-cols-7 gap-0.5 text-center font-bold text-[10px] text-slate-400 mb-1.5 font-mono">
                           {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((w, idx) => (
                             <div key={w} className={idx === 0 || idx === 6 ? 'text-rose-500/80' : ''}>
                               {w}
@@ -2684,8 +2684,8 @@ export default function App() {
                           ))}
                         </div>
 
-                        {/* Calendar Day Grid */}
-                        <div className="grid grid-cols-7 gap-1 text-xs">
+                        {/* Calendar Day Grid (Compact) */}
+                        <div className="grid grid-cols-7 gap-0.5 text-[11px]">
                           {(() => {
                             const year = calendarViewDate.getFullYear();
                             const month = calendarViewDate.getMonth();
@@ -2700,7 +2700,7 @@ export default function App() {
                             return (
                               <>
                                 {blanks.map(b => (
-                                  <div key={`blank-${b}`} className="h-7 w-7" />
+                                  <div key={`blank-${b}`} className="h-6 w-6" />
                                 ))}
                                 {days.map(dayNum => {
                                   const formattedDateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
@@ -2716,9 +2716,9 @@ export default function App() {
                                         setLogCurrentPage(1);
                                         setShowCalendarPicker(false);
                                       }}
-                                      className={`h-7 w-7 mx-auto rounded-lg font-medium text-xs flex items-center justify-center transition cursor-pointer ${
+                                      className={`h-6 w-6 mx-auto rounded-md font-medium text-[11px] flex items-center justify-center transition cursor-pointer ${
                                         isSelected
-                                          ? 'bg-[#003366] text-white font-bold shadow-md'
+                                          ? 'bg-[#003366] text-white font-bold shadow-sm'
                                           : isToday
                                           ? 'border border-[#78be20] text-[#003366] font-bold bg-[#78be20]/10 hover:bg-[#78be20]/20'
                                           : 'hover:bg-sky-100 text-slate-700'
@@ -2734,7 +2734,7 @@ export default function App() {
                         </div>
 
                         {/* Quick Action Footer: Today & Clear */}
-                        <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-100 text-xs font-semibold">
+                        <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-slate-100 text-[11px] font-semibold">
                           <button
                             type="button"
                             onClick={() => {
@@ -2759,7 +2759,7 @@ export default function App() {
                               }}
                               className="text-rose-600 hover:underline"
                             >
-                              Clear Filter
+                              Clear
                             </button>
                           )}
                         </div>
@@ -2775,7 +2775,7 @@ export default function App() {
                       setLogCurrentPage(1);
                     }}
                     placeholder="Search Emp ID, name, purpose..."
-                    className="inset-3d border border-slate-300/80 px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none rounded-lg"
+                    className="inset-3d border border-slate-300/80 px-3 py-1 text-xs text-slate-800 placeholder-slate-400 focus:outline-none rounded-lg h-8 w-56 sm:w-64"
                   />
                 </div>
               </div>
