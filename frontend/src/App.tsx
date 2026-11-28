@@ -453,8 +453,10 @@ export default function App() {
 
   // Generate Station QR Code on Login Page & Main Screen
   useEffect(() => {
-    const currentHost = window.location.hostname === 'localhost' ? '192.168.1.3' : window.location.hostname;
-    const mobileEntryUrl = `http://${currentHost}:${window.location.port || '3000'}?mode=form`;
+    // When deployed on Vercel or any live domain, use the current origin with https://
+    // This ensures any mobile phone scanning the QR code opens the access form directly!
+    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    const mobileEntryUrl = `${origin}/?mode=form`;
 
     // Render for login page QR (compact size to prevent vertical scroll)
     if (!currentUserRole && loginStationQRRef.current) {
