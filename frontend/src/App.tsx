@@ -58,6 +58,28 @@ const apiFetch = (path: string, options?: RequestInit) => {
   return fetch(url, options);
 };
 
+// Formats UTC/server timestamp into localized "hh:mm am/pm, DD Mon YYYY, Day"
+const formatRequestedAt = (dateStr?: string) => {
+  if (!dateStr) return '--';
+  // Ensure UTC parsing so local device timezone offset is automatically applied
+  const cleanStr = dateStr.trim();
+  const utcDateStr = cleanStr.endsWith('Z') || cleanStr.includes('+') ? cleanStr : `${cleanStr}Z`;
+  const d = new Date(utcDateStr);
+  if (isNaN(d.getTime())) {
+    // Fallback attempt without appending Z if original string wasn't UTC ISO
+    const fallbackD = new Date(cleanStr);
+    if (isNaN(fallbackD.getTime())) return dateStr;
+    const time = fallbackD.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase();
+    const date = fallbackD.toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' });
+    const day = fallbackD.toLocaleDateString([], { weekday: 'long' });
+    return `${time}, ${date}, ${day}`;
+  }
+  const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase();
+  const date = d.toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' });
+  const day = d.toLocaleDateString([], { weekday: 'long' });
+  return `${time}, ${date}, ${day}`;
+};
+
 export default function App() {
   // Check if accessed directly via mobile scan form mode: ?mode=form
   const isMobileFormMode = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('mode') === 'form';
@@ -2377,7 +2399,7 @@ export default function App() {
 
                     <div className="bg-sky-50/70 p-3 rounded-xl border border-sky-100 text-xs space-y-1">
                       <div className="text-slate-600">
-                        <strong className="text-slate-800">Requested at:</strong> {req.created_at}
+                        <strong className="text-slate-800">Requested at:</strong> {formatRequestedAt(req.created_at)}
                       </div>
                       <div className="text-slate-600">
                         <strong className="text-slate-800">Work Details:</strong> {req.notes || 'Routine high-voltage operation'}
