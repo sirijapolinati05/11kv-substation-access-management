@@ -40,7 +40,10 @@ import {
   Layers,
   X,
   Copy,
-  ArrowRightLeft
+  ArrowRightLeft,
+  Calendar as CalendarIcon,
+  ChevronFirst,
+  ChevronLast
 } from 'lucide-react';
 import QRCodeLib from 'qrcode';
 import { Employee, Engineer, AccessLog, DashboardData, StaffMember } from './types';
@@ -218,6 +221,25 @@ export default function App() {
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   const [logFilter, setLogFilter] = useState('');
   const [logDateFilter, setLogDateFilter] = useState('');
+  const [logCurrentPage, setLogCurrentPage] = useState(1);
+  const [showCalendarPicker, setShowCalendarPicker] = useState(false);
+  const [calendarViewDate, setCalendarViewDate] = useState(() => new Date());
+  const calendarRef = useRef<HTMLDivElement>(null);
+
+  // Close calendar popover on click outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (calendarRef.current && !calendarRef.current.contains(e.target as Node)) {
+        setShowCalendarPicker(false);
+      }
+    };
+    if (showCalendarPicker) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showCalendarPicker]);
 
   // Admin Panel & Staff Management State
   const [staffList, setStaffList] = useState<StaffMember[]>([]);
@@ -2581,160 +2603,420 @@ export default function App() {
                   <p className="text-xs text-slate-500">Every user's login date, entry time, and logout exit time stored with exact audit timestamps.</p>
                 </div>
                 
-                {/* Search & Date Filter Controls */}
+                {/* Search & Date Filter Controls with Custom Styled Calendar Picker */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex items-center gap-1.5 bg-sky-50 px-2.5 py-1 rounded-md border border-sky-200 text-xs">
-                    <Clock className="w-3.5 h-3.5 text-sky-600" />
-                    <span className="font-semibold text-slate-700">Filter Date:</span>
-                    <input
-                      type="date"
-                      value={logDateFilter}
-                      onChange={e => setLogDateFilter(e.target.value)}
-                      className="bg-white border border-slate-300 rounded px-2 py-0.5 text-xs text-slate-800 focus:outline-none"
-                    />
-                    {logDateFilter && (
+                  <div className="relative" ref={calendarRef}>
+                    <div className="flex items-center gap-1.5 bg-sky-50 px-2.5 py-1.5 rounded-lg border border-sky-200 text-xs shadow-sm">
+                      <CalendarIcon className="w-4 h-4 text-[#003366]" />
+                      <span className="font-semibold text-slate-700">Filter Date:</span>
+                      
                       <button
-                        onClick={() => setLogDateFilter('')}
-                        className="text-[11px] text-rose-600 hover:text-rose-800 font-bold ml-1"
-                        title="Clear Date Filter"
+                        type="button"
+                        onClick={() => {
+                          if (logDateFilter) {
+                            const [y, m, d] = logDateFilter.split('-').map(Number);
+                            setCalendarViewDate(new Date(y, m - 1, d));
+                          }
+                          setShowCalendarPicker(!showCalendarPicker);
+                        }}
+                        className="bg-white hover:bg-sky-50/80 border border-slate-300 rounded px-2.5 py-1 text-xs text-slate-800 font-mono font-medium flex items-center gap-1.5 transition cursor-pointer shadow-inner"
                       >
-                        ✕
+                        {logDateFilter ? (
+                          <span className="text-[#003366] font-bold">{logDateFilter}</span>
+                        ) : (
+                          <span className="text-slate-400">Select Date (DD/MM/YYYY)</span>
+                        )}
+                        <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
                       </button>
+
+                      {logDateFilter && (
+                        <button
+                          onClick={() => {
+                            setLogDateFilter('');
+                            setLogCurrentPage(1);
+                          }}
+                          className="w-5 h-5 flex items-center justify-center text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-full transition font-bold"
+                          title="Clear Date Filter"
+                        >
+                          ✕
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Custom Styled Calendar Dropdown / Modal */}
+                    {showCalendarPicker && (
+                      <div className="absolute right-0 mt-2 z-50 bg-white border border-sky-200 rounded-xl shadow-2xl p-4 w-72 text-slate-800 animate-in fade-in duration-150">
+                        {/* Month & Year Header with Controls */}
+                        <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCalendarViewDate(new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() - 1, 1));
+                            }}
+                            className="p-1 hover:bg-sky-100 rounded-lg text-slate-600 transition"
+                            title="Previous Month"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                          </button>
+                          
+                          <div className="font-bold text-sm text-[#003366]">
+                            {calendarViewDate.toLocaleDateString([], { month: 'long', year: 'numeric' })}
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCalendarViewDate(new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() + 1, 1));
+                            }}
+                            className="p-1 hover:bg-sky-100 rounded-lg text-slate-600 transition"
+                            title="Next Month"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                        {/* Weekday Names */}
+                        <div className="grid grid-cols-7 gap-1 text-center font-bold text-[11px] text-slate-400 mb-2 font-mono">
+                          {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((w, idx) => (
+                            <div key={w} className={idx === 0 || idx === 6 ? 'text-rose-500/80' : ''}>
+                              {w}
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Calendar Day Grid */}
+                        <div className="grid grid-cols-7 gap-1 text-xs">
+                          {(() => {
+                            const year = calendarViewDate.getFullYear();
+                            const month = calendarViewDate.getMonth();
+                            const firstDayIndex = new Date(year, month, 1).getDay();
+                            const daysInMonth = new Date(year, month + 1, 0).getDate();
+                            const today = new Date();
+                            const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+                            const blanks = Array.from({ length: firstDayIndex }, (_, i) => i);
+                            const days = Array.from({ length: daysInMonth }, (_, i) => i + 1);
+
+                            return (
+                              <>
+                                {blanks.map(b => (
+                                  <div key={`blank-${b}`} className="h-7 w-7" />
+                                ))}
+                                {days.map(dayNum => {
+                                  const formattedDateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+                                  const isSelected = logDateFilter === formattedDateStr;
+                                  const isToday = formattedDateStr === todayStr;
+
+                                  return (
+                                    <button
+                                      key={dayNum}
+                                      type="button"
+                                      onClick={() => {
+                                        setLogDateFilter(formattedDateStr);
+                                        setLogCurrentPage(1);
+                                        setShowCalendarPicker(false);
+                                      }}
+                                      className={`h-7 w-7 mx-auto rounded-lg font-medium text-xs flex items-center justify-center transition cursor-pointer ${
+                                        isSelected
+                                          ? 'bg-[#003366] text-white font-bold shadow-md'
+                                          : isToday
+                                          ? 'border border-[#78be20] text-[#003366] font-bold bg-[#78be20]/10 hover:bg-[#78be20]/20'
+                                          : 'hover:bg-sky-100 text-slate-700'
+                                      }`}
+                                    >
+                                      {dayNum}
+                                    </button>
+                                  );
+                                })}
+                              </>
+                            );
+                          })()}
+                        </div>
+
+                        {/* Quick Action Footer: Today & Clear */}
+                        <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-100 text-xs font-semibold">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const today = new Date();
+                              const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+                              setLogDateFilter(todayStr);
+                              setCalendarViewDate(today);
+                              setLogCurrentPage(1);
+                              setShowCalendarPicker(false);
+                            }}
+                            className="text-[#003366] hover:underline"
+                          >
+                            Today
+                          </button>
+                          {logDateFilter && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setLogDateFilter('');
+                                setLogCurrentPage(1);
+                                setShowCalendarPicker(false);
+                              }}
+                              className="text-rose-600 hover:underline"
+                            >
+                              Clear Filter
+                            </button>
+                          )}
+                        </div>
+                      </div>
                     )}
                   </div>
 
                   <input
                     type="text"
                     value={logFilter}
-                    onChange={e => setLogFilter(e.target.value)}
+                    onChange={e => {
+                      setLogFilter(e.target.value);
+                      setLogCurrentPage(1);
+                    }}
                     placeholder="Search Emp ID, name, purpose..."
-                    className="inset-3d border border-slate-300/80 px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none"
+                    className="inset-3d border border-slate-300/80 px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none rounded-lg"
                   />
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-md border border-sky-100">
-                <table className="w-full text-left text-xs text-slate-700 whitespace-nowrap">
-                  <thead className="bg-sky-50 text-slate-600 font-mono text-[11px] uppercase tracking-wider border-b border-sky-200">
-                    <tr>
-                      <th className="p-3 whitespace-nowrap">Permit ID</th>
-                      <th className="p-3 whitespace-nowrap">Date</th>
-                      <th className="p-3 whitespace-nowrap">Emp ID</th>
-                      <th className="p-3 whitespace-nowrap">Employee Name</th>
-                      <th className="p-3 whitespace-nowrap">Department</th>
-                      <th className="p-3 whitespace-nowrap">Purpose</th>
-                      <th className="p-3 whitespace-nowrap">Engineer Approval</th>
-                      <th className="p-3 whitespace-nowrap">Login / Entry Time</th>
-                      <th className="p-3 whitespace-nowrap">Logout / Exit Time</th>
-                      <th className="p-3 whitespace-nowrap">Gate Officer</th>
-                      <th className="p-3 whitespace-nowrap">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-sky-100">
-                    {dashboard.logs
-                      .filter(l => {
-                        const matchesText =
-                          l.emp_name.toLowerCase().includes(logFilter.toLowerCase()) ||
-                          l.emp_id.toLowerCase().includes(logFilter.toLowerCase()) ||
-                          l.purpose.toLowerCase().includes(logFilter.toLowerCase());
+              {(() => {
+                const filteredLogs = dashboard.logs.filter(l => {
+                  const matchesText =
+                    l.emp_name.toLowerCase().includes(logFilter.toLowerCase()) ||
+                    l.emp_id.toLowerCase().includes(logFilter.toLowerCase()) ||
+                    l.purpose.toLowerCase().includes(logFilter.toLowerCase());
 
-                        if (!matchesText) return false;
+                  if (!matchesText) return false;
 
-                        if (logDateFilter) {
-                          const logDate = l.entry_time
-                            ? new Date(l.entry_time).toISOString().slice(0, 10)
-                            : l.created_at
-                            ? new Date(l.created_at).toISOString().slice(0, 10)
-                            : '';
-                          return logDate === logDateFilter;
-                        }
-                        return true;
-                      })
-                      .map(log => {
-                        const entryDate = log.entry_time
-                          ? new Date(log.entry_time).toLocaleDateString()
-                          : log.created_at
-                          ? new Date(log.created_at).toLocaleDateString()
-                          : '--';
+                  if (logDateFilter) {
+                    const logDate = l.entry_time
+                      ? new Date(l.entry_time).toISOString().slice(0, 10)
+                      : l.created_at
+                      ? new Date(l.created_at).toISOString().slice(0, 10)
+                      : '';
+                    return logDate === logDateFilter;
+                  }
+                  return true;
+                });
 
-                        const entryTimeStr = log.entry_time
-                          ? new Date(log.entry_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
-                          : '--';
+                const pageSize = 15;
+                const totalRows = filteredLogs.length;
+                const totalPages = Math.ceil(totalRows / pageSize) || 1;
+                const activePage = Math.min(Math.max(logCurrentPage, 1), totalPages);
+                const startIndex = (activePage - 1) * pageSize;
+                const paginatedLogs = filteredLogs.slice(startIndex, startIndex + pageSize);
 
-                        const exitTimeStr = log.exit_time
-                          ? new Date(log.exit_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
-                          : '--';
-
-                        return (
-                          <tr key={log.id} className="hover:bg-sky-50/60 transition">
-                            <td className="p-3 font-mono text-slate-500 font-bold whitespace-nowrap">{log.id}</td>
-                            <td className="p-3 font-mono font-bold text-sky-800 whitespace-nowrap">
-                              <span className="bg-sky-100/80 px-2 py-0.5 rounded text-[11px]">{entryDate}</span>
-                            </td>
-                            <td className="p-3 font-mono text-sky-700 font-bold whitespace-nowrap">{log.emp_id}</td>
-                            <td className="p-3 font-medium text-slate-900 whitespace-nowrap">
-                              <span className="font-bold">{log.emp_name}</span>
-                            </td>
-                            <td className="p-3 text-slate-600 whitespace-nowrap">{log.department}</td>
-                            <td className="p-3 text-slate-800 font-semibold whitespace-nowrap">{log.purpose}</td>
-                            <td className="p-3 whitespace-nowrap">
-                              <div className="flex items-center gap-2">
-                                <span
-                                  className={`px-2 py-0.5 text-[10px] font-bold shrink-0 ${
-                                    log.engineer_status === 'APPROVED'
-                                      ? 'badge-3d-success'
-                                      : log.engineer_status === 'REJECTED'
-                                      ? 'badge-3d-danger'
-                                      : 'badge-3d-warning'
-                                  }`}
-                                >
-                                  {log.engineer_status}
-                                </span>
-                                {log.engineer_name && (
-                                  <span className="text-[11px] text-slate-600 font-medium whitespace-nowrap">({log.engineer_name})</span>
-                                )}
-                              </div>
-                            </td>
-                            <td className="p-3 font-mono text-slate-700 whitespace-nowrap">
-                              {log.entry_time ? (
-                                <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                                  {entryTimeStr}
-                                </span>
-                              ) : (
-                                '--'
-                              )}
-                            </td>
-                            <td className="p-3 font-mono text-slate-700 whitespace-nowrap">
-                              {log.exit_time ? (
-                                <span className="text-rose-700 font-bold bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
-                                  {exitTimeStr}
-                                </span>
-                              ) : (
-                                '--'
-                              )}
-                            </td>
-                            <td className="p-3 text-slate-500 whitespace-nowrap">{log.security_officer || '--'}</td>
-                            <td className="p-3 whitespace-nowrap">
-                              <span
-                                className={`px-2 py-0.5 text-[10px] font-bold inline-block ${
-                                  log.security_status === 'ALLOWED_INSIDE'
-                                    ? 'badge-3d-danger animate-pulse'
-                                    : log.security_status === 'EXITED'
-                                    ? 'badge-3d-success'
-                                    : log.security_status === 'DENIED'
-                                    ? 'badge-3d-danger'
-                                    : 'badge-3d-light'
-                                }`}
-                              >
-                                {log.security_status}
-                              </span>
-                            </td>
+                return (
+                  <>
+                    <div className="overflow-x-auto rounded-lg border border-sky-100">
+                      <table className="w-full text-left text-xs text-slate-700 whitespace-nowrap">
+                        <thead className="bg-sky-50 text-slate-600 font-mono text-[11px] uppercase tracking-wider border-b border-sky-200">
+                          <tr>
+                            <th className="p-3 whitespace-nowrap">Permit ID</th>
+                            <th className="p-3 whitespace-nowrap">Date</th>
+                            <th className="p-3 whitespace-nowrap">Emp ID</th>
+                            <th className="p-3 whitespace-nowrap">Employee Name</th>
+                            <th className="p-3 whitespace-nowrap">Department</th>
+                            <th className="p-3 whitespace-nowrap">Purpose</th>
+                            <th className="p-3 whitespace-nowrap">Engineer Approval</th>
+                            <th className="p-3 whitespace-nowrap">Login / Entry Time</th>
+                            <th className="p-3 whitespace-nowrap">Logout / Exit Time</th>
+                            <th className="p-3 whitespace-nowrap">Gate Officer</th>
+                            <th className="p-3 whitespace-nowrap">Status</th>
                           </tr>
-                        );
-                      })}
-                  </tbody>
-                </table>
-              </div>
+                        </thead>
+                        <tbody className="divide-y divide-sky-100">
+                          {paginatedLogs.length === 0 ? (
+                            <tr>
+                              <td colSpan={11} className="p-8 text-center text-slate-400">
+                                No substation access records found matching the filter criteria.
+                              </td>
+                            </tr>
+                          ) : (
+                            paginatedLogs.map(log => {
+                              const entryDate = log.entry_time
+                                ? new Date(log.entry_time).toLocaleDateString()
+                                : log.created_at
+                                ? new Date(log.created_at).toLocaleDateString()
+                                : '--';
+
+                              const entryTimeStr = log.entry_time
+                                ? new Date(log.entry_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+                                : '--';
+
+                              const exitTimeStr = log.exit_time
+                                ? new Date(log.exit_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+                                : '--';
+
+                              return (
+                                <tr key={log.id} className="hover:bg-sky-50/60 transition">
+                                  <td className="p-3 font-mono text-slate-500 font-bold whitespace-nowrap">{log.id}</td>
+                                  <td className="p-3 font-mono font-bold text-sky-800 whitespace-nowrap">
+                                    <span className="bg-sky-100/80 px-2 py-0.5 rounded text-[11px]">{entryDate}</span>
+                                  </td>
+                                  <td className="p-3 font-mono text-sky-700 font-bold whitespace-nowrap">{log.emp_id}</td>
+                                  <td className="p-3 font-medium text-slate-900 whitespace-nowrap">
+                                    <span className="font-bold">{log.emp_name}</span>
+                                  </td>
+                                  <td className="p-3 text-slate-600 whitespace-nowrap">{log.department}</td>
+                                  <td className="p-3 text-slate-800 font-semibold whitespace-nowrap">{log.purpose}</td>
+                                  <td className="p-3 whitespace-nowrap">
+                                    <div className="flex items-center gap-2">
+                                      <span
+                                        className={`px-2 py-0.5 text-[10px] font-bold shrink-0 ${
+                                          log.engineer_status === 'APPROVED'
+                                            ? 'badge-3d-success'
+                                            : log.engineer_status === 'REJECTED'
+                                            ? 'badge-3d-danger'
+                                            : 'badge-3d-warning'
+                                        }`}
+                                      >
+                                        {log.engineer_status}
+                                      </span>
+                                      {log.engineer_name && (
+                                        <span className="text-[11px] text-slate-600 font-medium whitespace-nowrap">({log.engineer_name})</span>
+                                      )}
+                                    </div>
+                                  </td>
+                                  <td className="p-3 font-mono text-slate-700 whitespace-nowrap">
+                                    {log.entry_time ? (
+                                      <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                                        {entryTimeStr}
+                                      </span>
+                                    ) : (
+                                      '--'
+                                    )}
+                                  </td>
+                                  <td className="p-3 font-mono text-slate-700 whitespace-nowrap">
+                                    {log.exit_time ? (
+                                      <span className="text-rose-700 font-bold bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                                        {exitTimeStr}
+                                      </span>
+                                    ) : (
+                                      '--'
+                                    )}
+                                  </td>
+                                  <td className="p-3 text-slate-500 whitespace-nowrap">{log.security_officer || '--'}</td>
+                                  <td className="p-3 whitespace-nowrap">
+                                    <span
+                                      className={`px-2 py-0.5 text-[10px] font-bold inline-block ${
+                                        log.security_status === 'ALLOWED_INSIDE'
+                                          ? 'badge-3d-danger animate-pulse'
+                                          : log.security_status === 'EXITED'
+                                          ? 'badge-3d-success'
+                                          : log.security_status === 'DENIED'
+                                          ? 'badge-3d-danger'
+                                          : 'badge-3d-light'
+                                      }`}
+                                    >
+                                      {log.security_status}
+                                    </span>
+                                  </td>
+                                </tr>
+                              );
+                            })
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {/* Pagination Controls - 15 Rows per page */}
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-sky-100 text-xs text-slate-600">
+                      <div className="flex items-center gap-2">
+                        <span>
+                          Showing <strong className="text-slate-900">{totalRows === 0 ? 0 : startIndex + 1}</strong> to{' '}
+                          <strong className="text-slate-900">{Math.min(startIndex + pageSize, totalRows)}</strong> of{' '}
+                          <strong className="text-slate-900">{totalRows}</strong> records (15 per page)
+                        </span>
+                      </div>
+
+                      {totalPages > 1 && (
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setLogCurrentPage(1)}
+                            disabled={activePage === 1}
+                            className={`p-1.5 rounded border text-xs transition ${
+                              activePage === 1
+                                ? 'border-slate-200 text-slate-300 cursor-not-allowed bg-slate-50'
+                                : 'border-sky-200 text-slate-700 hover:bg-sky-50 hover:border-sky-300'
+                            }`}
+                            title="First Page"
+                          >
+                            <ChevronFirst className="w-3.5 h-3.5" />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => setLogCurrentPage(prev => Math.max(prev - 1, 1))}
+                            disabled={activePage === 1}
+                            className={`px-2.5 py-1 rounded border text-xs font-medium transition flex items-center gap-1 ${
+                              activePage === 1
+                                ? 'border-slate-200 text-slate-300 cursor-not-allowed bg-slate-50'
+                                : 'border-sky-200 text-slate-700 hover:bg-sky-50 hover:border-sky-300'
+                            }`}
+                          >
+                            <ChevronLeft className="w-3.5 h-3.5" /> Previous
+                          </button>
+
+                          {/* Page Numbers */}
+                          <div className="flex items-center gap-1 px-1">
+                            {Array.from({ length: totalPages }, (_, i) => i + 1)
+                              .filter(p => p === 1 || p === totalPages || Math.abs(p - activePage) <= 1)
+                              .map((pageNum, idx, arr) => {
+                                const showEllipsis = idx > 0 && pageNum - arr[idx - 1] > 1;
+                                return (
+                                  <React.Fragment key={pageNum}>
+                                    {showEllipsis && <span className="px-1 text-slate-400">...</span>}
+                                    <button
+                                      type="button"
+                                      onClick={() => setLogCurrentPage(pageNum)}
+                                      className={`w-7 h-7 rounded text-xs font-bold transition ${
+                                        pageNum === activePage
+                                          ? 'bg-[#003366] text-white shadow-sm'
+                                          : 'hover:bg-sky-50 text-slate-700 border border-transparent hover:border-sky-200'
+                                      }`}
+                                    >
+                                      {pageNum}
+                                    </button>
+                                  </React.Fragment>
+                                );
+                              })}
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => setLogCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                            disabled={activePage === totalPages}
+                            className={`px-2.5 py-1 rounded border text-xs font-medium transition flex items-center gap-1 ${
+                              activePage === totalPages
+                                ? 'border-slate-200 text-slate-300 cursor-not-allowed bg-slate-50'
+                                : 'border-sky-200 text-slate-700 hover:bg-sky-50 hover:border-sky-300'
+                            }`}
+                          >
+                            Next <ChevronRight className="w-3.5 h-3.5" />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => setLogCurrentPage(totalPages)}
+                            disabled={activePage === totalPages}
+                            className={`p-1.5 rounded border text-xs transition ${
+                              activePage === totalPages
+                                ? 'border-slate-200 text-slate-300 cursor-not-allowed bg-slate-50'
+                                : 'border-sky-200 text-slate-700 hover:bg-sky-50 hover:border-sky-300'
+                            }`}
+                            title="Last Page"
+                          >
+                            <ChevronLast className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </>
+                );
+              })()}
             </div>
           </div>
         )}
