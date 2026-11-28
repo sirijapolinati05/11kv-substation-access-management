@@ -2733,9 +2733,10 @@ export default function App() {
               </div>
               <button
                 onClick={() => setShowAddModal(true)}
-                className="px-4 py-2 btn-3d-primary text-white text-xs font-bold flex items-center gap-2"
+                className="px-4 py-2.5 btn-3d-primary text-white text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer shadow-sm rounded-lg"
               >
-                <UserCheck className="w-4 h-4" /> Add New Employee
+                <UserCheck className="w-4 h-4 shrink-0" />
+                <span className="whitespace-nowrap">Add New Employee</span>
               </button>
             </div>
 
@@ -3403,9 +3404,10 @@ export default function App() {
               </div>
               <button
                 onClick={() => setShowAddEngineerModal(true)}
-                className="px-4 py-2 btn-3d-primary text-white text-xs font-bold flex items-center gap-2"
+                className="px-4 py-2.5 btn-3d-primary text-white text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer shadow-sm rounded-lg"
               >
-                <UserCheck className="w-4 h-4" /> Add Authorized Engineer
+                <UserCheck className="w-4 h-4 shrink-0" />
+                <span className="whitespace-nowrap">Add Authorized Engineer</span>
               </button>
             </div>
 
