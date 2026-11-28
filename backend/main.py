@@ -179,6 +179,20 @@ def request_access(req: schemas.AccessRequestCreate, db: Session = Depends(get_d
         emp.authorized_11kv = True
         db.commit()
 
+    # Prevent duplicate pending submissions for the same employee
+    existing_pending = db.query(models.AccessLog).filter(
+        models.AccessLog.emp_id == emp.emp_id,
+        models.AccessLog.engineer_status == "PENDING"
+    ).order_by(desc(models.AccessLog.id)).first()
+
+    if existing_pending:
+        return {
+            "success": True,
+            "message": f"Access Request #{existing_pending.id} is already pending supervisor review.",
+            "log_id": existing_pending.id,
+            "permit": schemas.AccessLogResponse.from_orm(existing_pending)
+        }
+
     engineer = db.query(models.ElectricalEngineer).filter(models.ElectricalEngineer.engineer_id == req.engineer_id).first()
     engineer_name = engineer.name if engineer else "All Substation Supervisors"
 

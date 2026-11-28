@@ -128,6 +128,7 @@ export default function App() {
   const [selectedPurpose, setSelectedPurpose] = useState('Electrical inspection');
   const [selectedEngineerId, setSelectedEngineerId] = useState('ENG501');
   const [taskNotes, setTaskNotes] = useState('');
+  const [isSubmittingAccessRequest, setIsSubmittingAccessRequest] = useState(false);
 
   // Custom Dropdown Open States
   const [isPurposeDropdownOpen, setIsPurposeDropdownOpen] = useState(false);
@@ -734,6 +735,8 @@ export default function App() {
 
   // Submit Access Request
   const handleAccessRequestSubmit = async () => {
+    if (isSubmittingAccessRequest) return;
+
     const targetEmpId = empForm.emp_id.trim() || selectedEmp?.emp_id;
     if (!targetEmpId) {
       showNotification('Please enter Employee ID or scan QR code first', 'warning');
@@ -743,6 +746,8 @@ export default function App() {
       showNotification('Please enter Employee Name', 'warning');
       return;
     }
+
+    setIsSubmittingAccessRequest(true);
     try {
       const res = await apiFetch('/api/access/request', {
         method: 'POST',
@@ -795,6 +800,8 @@ export default function App() {
       }
     } catch (e) {
       showNotification('Failed to submit approval request', 'danger');
+    } finally {
+      setIsSubmittingAccessRequest(false);
     }
   };
 
@@ -1438,14 +1445,15 @@ export default function App() {
           <div className="pt-3 border-t border-sky-100">
             <button
               onClick={handleAccessRequestSubmit}
-              disabled={!empForm.emp_id.trim()}
+              disabled={!empForm.emp_id.trim() || isSubmittingAccessRequest}
               className={`w-full py-3 font-bold text-xs flex items-center justify-center gap-2 ${
-                empForm.emp_id.trim()
+                empForm.emp_id.trim() && !isSubmittingAccessRequest
                   ? 'btn-3d-primary text-white cursor-pointer'
                   : 'bg-slate-200 text-slate-400 rounded-md cursor-not-allowed border border-slate-300'
               }`}
             >
-              <Send className="w-4 h-4" /> Submit Approval Request
+              <Send className={`w-4 h-4 ${isSubmittingAccessRequest ? 'animate-spin' : ''}`} />
+              <span>{isSubmittingAccessRequest ? 'Submitting Request...' : 'Submit Approval Request'}</span>
             </button>
           </div>
         </div>
@@ -2389,16 +2397,16 @@ export default function App() {
                       />
                     </div>
 
-                    <div className="flex gap-2 pt-2 border-t border-sky-100">
+                    <div className="grid grid-cols-2 gap-3 pt-2 border-t border-sky-100">
                       <button
                         onClick={() => handleEngineerAction(req.id, 'APPROVED')}
-                        className="flex-1 py-2 btn-3d-success text-white font-bold text-xs flex items-center justify-center gap-1.5"
+                        className="w-full py-2.5 btn-3d-success text-white font-bold text-xs flex items-center justify-center gap-1.5 rounded-lg shadow-sm cursor-pointer"
                       >
                         <CheckCircle2 className="w-4 h-4" /> Approve Access
                       </button>
                       <button
                         onClick={() => handleEngineerAction(req.id, 'REJECTED')}
-                        className="px-4 py-2 btn-3d-danger text-white font-bold text-xs flex items-center justify-center gap-1.5"
+                        className="w-full py-2.5 btn-3d-danger text-white font-bold text-xs flex items-center justify-center gap-1.5 rounded-lg shadow-sm cursor-pointer"
                       >
                         <XCircle className="w-4 h-4" /> Reject
                       </button>
