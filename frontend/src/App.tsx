@@ -1730,7 +1730,7 @@ export default function App() {
                       ? { in_code: doorScannerCodeInput.trim() }
                       : { out_code: doorScannerCodeInput.trim() };
 
-                    const res = await fetch(endpoint, {
+                    const res = await apiFetch(endpoint, {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
                       body: JSON.stringify(payload)
@@ -1745,6 +1745,13 @@ export default function App() {
                       });
                       showNotification(data.message, 'success');
                       loadDashboard();
+                      loadGateRecords();
+                      // Auto-switch scanner mode after successful entry to OUT mode
+                      if (doorScannerMode === 'IN') {
+                        setDoorScannerCodeInput('');
+                      } else {
+                        setDoorScannerCodeInput('');
+                      }
                     } else {
                       setDoorScanResult({
                         success: false,
