@@ -2159,35 +2159,6 @@ export default function App() {
                     </div>
                   )}
 
-                  {/* All Staff (Supervisors) */}
-                  <button
-                    onClick={() => {
-                      setActiveTab('admin');
-                      setAdminSubTab('staff');
-                      setAdminStaffRoleFilter('all');
-                      loadStaff();
-                      setIsMobileSidebarOpen(false);
-                    }}
-                    className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2' : 'gap-3 px-3 py-2.5'} rounded-lg font-bold text-xs transition relative cursor-pointer ${
-                      activeTab === 'admin' && adminStaffRoleFilter === 'all'
-                        ? 'bg-sky-50 text-sky-800 border border-sky-300 shadow-xs'
-                        : 'text-slate-600 hover:bg-sky-50/70 hover:text-sky-800'
-                    }`}
-                    title="All Personnel"
-                  >
-                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'admin' && adminStaffRoleFilter === 'all' ? 'bg-sky-600 text-white shadow-xs' : 'bg-purple-100 text-purple-700'}`}>
-                      <Users className="w-4 h-4" />
-                    </div>
-                    {!isSidebarCollapsed && (
-                      <div className="text-left flex-1 min-w-0">
-                        <div className="truncate">All Staff Records</div>
-                        <div className={`text-[10px] font-normal truncate ${activeTab === 'admin' && adminStaffRoleFilter === 'all' ? 'text-sky-600 font-medium' : 'text-slate-400'}`}>
-                          {staffList.length} Total Personnel
-                        </div>
-                      </div>
-                    )}
-                  </button>
-
                   {/* Supervisors Management */}
                   <button
                     onClick={() => {
@@ -2198,19 +2169,19 @@ export default function App() {
                       setIsMobileSidebarOpen(false);
                     }}
                     className={`w-full flex items-center ${isSidebarCollapsed ? 'justify-center p-2' : 'gap-3 px-3 py-2.5'} rounded-lg font-bold text-xs transition relative cursor-pointer ${
-                      activeTab === 'admin' && adminStaffRoleFilter === 'supervisor'
+                      activeTab === 'admin'
                         ? 'bg-sky-50 text-sky-800 border border-sky-300 shadow-xs'
                         : 'text-slate-600 hover:bg-sky-50/70 hover:text-sky-800'
                     }`}
                     title="Supervisors Management"
                   >
-                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'admin' && adminStaffRoleFilter === 'supervisor' ? 'bg-sky-600 text-white shadow-xs' : 'bg-sky-100 text-sky-700'}`}>
+                    <div className={`p-1.5 rounded-md shrink-0 ${activeTab === 'admin' ? 'bg-sky-600 text-white shadow-xs' : 'bg-sky-100 text-sky-700'}`}>
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     {!isSidebarCollapsed && (
                       <div className="text-left flex-1 min-w-0">
                         <div className="truncate">Supervisors</div>
-                        <div className={`text-[10px] font-normal truncate ${activeTab === 'admin' && adminStaffRoleFilter === 'supervisor' ? 'text-sky-600 font-medium' : 'text-slate-400'}`}>
+                        <div className={`text-[10px] font-normal truncate ${activeTab === 'admin' ? 'text-sky-600 font-medium' : 'text-slate-400'}`}>
                           {staffList.filter(s => s.role === 'supervisor').length} Supervisors Active
                         </div>
                       </div>
