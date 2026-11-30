@@ -1610,10 +1610,10 @@ export default function App() {
             <button
               onClick={() => { setShowDoorScannerModal(true); setDoorScanResult(null); setDoorScannerCodeInput(''); setDoorScannerMode('IN'); }}
               className="kiosk-btn px-3 py-1.5 btn-3d-success text-white text-xs font-bold flex items-center gap-1.5 rounded-lg shadow-md transition cursor-pointer"
-              title="11 kV Room Physical Door Scanner (IN / OUT)"
+              title="Enter Login / Logout Code (IN / OUT)"
             >
-              <QrCode className="w-3.5 h-3.5 text-white" />
-              <span>11 kV Room Door Scanner (IN / OUT)</span>
+              <KeyRound className="w-3.5 h-3.5 text-white" />
+              <span>Punch IN / OUT Code</span>
             </button>
             <button
               onClick={() => { setShowStaffLoginModal(true); setLoginError(''); }}
@@ -1652,8 +1652,8 @@ export default function App() {
 
                   {/* Substation Title */}
                   <div>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 leading-tight">11 kV Room Door Scanner</h3>
-                    <p className="text-[11px] text-slate-500 font-medium">Physical Entry &amp; Exit Keypad Terminal</p>
+                    <h3 className="text-base sm:text-lg font-black text-slate-900 leading-tight">11 kV Room Access Terminal</h3>
+                    <p className="text-[11px] text-slate-500 font-medium">Direct IN &amp; OUT Code Verification &amp; Timestamp Logger</p>
                   </div>
                 </div>
               </div>
@@ -1696,12 +1696,12 @@ export default function App() {
                   </div>
                   <div>
                     <h4 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#98d447]">
-                      {doorScannerMode === 'IN' ? 'ENTRY INTERLOCK READY' : 'EXIT LOGOUT INTERLOCK READY'}
+                      {doorScannerMode === 'IN' ? 'LOGIN (IN-CODE) READY' : 'LOGOUT (OUT-CODE) READY'}
                     </h4>
                     <p className="text-[11px] sm:text-xs text-slate-300 mt-1 leading-relaxed max-w-sm">
                       {doorScannerMode === 'IN'
-                        ? 'Enter approved IN-Code (e.g. IN-74928) to unlock 11kV Room & record entry timestamp.'
-                        : 'Enter OUT-Code (e.g. OUT-83912) to logout of room & record exit timestamp.'}
+                        ? 'Enter approved IN-Code (e.g. IN-74928) to directly record Entry timestamp in audit table.'
+                        : 'Enter OUT-Code (e.g. OUT-83912) to directly record Exit timestamp & close session.'}
                     </p>
                   </div>
                 </div>
@@ -1804,7 +1804,7 @@ export default function App() {
                 >
                   <div className="flex items-center gap-2 mx-auto">
                     <Lock className="w-4 h-4 text-white" />
-                    <span>{doorScannerMode === 'IN' ? 'VERIFY IN-CODE & UNLOCK ROOM' : 'VERIFY OUT-CODE & COMPLETE LOGOUT'}</span>
+                    <span>{doorScannerMode === 'IN' ? 'VERIFY IN-CODE & RECORD ENTRY TIMESTAMP' : 'VERIFY OUT-CODE & RECORD EXIT TIMESTAMP'}</span>
                   </div>
                   <ChevronRight className="w-5 h-5 text-white/90 shrink-0" />
                 </button>
