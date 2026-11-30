@@ -33,7 +33,7 @@ class EngineerResponse(BaseModel):
         from_attributes = True
 
 class AccessRequestCreate(BaseModel):
-    emp_id: str
+    emp_id: Optional[str] = None
     name: Optional[str] = None
     email: Optional[str] = None
     department: Optional[str] = None

@@ -154,20 +154,25 @@ def scan_employee(query: str = Query(..., description="QR code value or employee
 
 @app.post("/api/access/request")
 def request_access(req: schemas.AccessRequestCreate, db: Session = Depends(get_db)):
-    emp = db.query(models.Employee).filter(models.Employee.emp_id == req.emp_id).first()
+    # If emp_id is omitted, generate an auto ID based on visitor/service role
+    target_emp_id = (req.emp_id or "").strip()
+    if not target_emp_id:
+        target_emp_id = f"VIS-{random.randint(1000, 9999)}"
+
+    emp = db.query(models.Employee).filter(models.Employee.emp_id == target_emp_id).first()
     
-    # Auto-register new employee if not yet in database
+    # Auto-register new employee or visitor if not yet in database
     if not emp:
-        emp_name = (req.name or f"Technician {req.emp_id}").strip()
-        emp_dept = (req.department or "Substation Maintenance").strip()
+        emp_name = (req.name or f"Visitor {target_emp_id}").strip()
+        emp_dept = (req.department or "Visitor").strip()
         emp = models.Employee(
-            emp_id=req.emp_id.strip(),
+            emp_id=target_emp_id,
             name=emp_name,
             email=req.email,
             department=emp_dept,
-            role="Electrical Technician",
+            role=req.department or "Guest / Service Engineer",
             phone="+91-9848011221",
-            qr_code=f"QR_{req.emp_id.strip()}",
+            qr_code=f"QR_{target_emp_id}",
             authorized_11kv=True
         )
         db.add(emp)

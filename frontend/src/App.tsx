@@ -141,7 +141,7 @@ export default function App() {
       emp_id: '',
       name: '',
       email: '',
-      department: 'Substation Maintenance'
+      department: 'Visitor'
     };
   });
 
@@ -150,7 +150,7 @@ export default function App() {
     pending_request: AccessLog | null;
     approved_waiting: AccessLog | null;
   } | null>(null);
-  const [selectedPurpose, setSelectedPurpose] = useState('Electrical inspection');
+  const [selectedPurpose, setSelectedPurpose] = useState('Isolation');
   const [selectedEngineerId, setSelectedEngineerId] = useState('ENG501');
   const [taskNotes, setTaskNotes] = useState('');
   const [isSubmittingAccessRequest, setIsSubmittingAccessRequest] = useState(false);
@@ -193,20 +193,15 @@ export default function App() {
   }, []);
 
   const purposeOptions = [
-    { value: 'Electrical inspection', label: 'Electrical inspection' },
-    { value: 'Preventive maintenance', label: 'Preventive maintenance' },
-    { value: 'Breakdown maintenance', label: 'Breakdown maintenance' },
-    { value: 'Panel checking', label: 'Panel checking' },
-    { value: 'Testing work', label: 'Testing work' },
+    { value: 'Isolation', label: 'Isolation' },
+    { value: 'Circuit Breaker Maintenance', label: 'Circuit Breaker Maintenance' },
+    { value: 'Relay testing', label: 'Relay testing' },
   ];
 
   const departmentOptions = [
-    'Substation Maintenance',
-    'Testing & Commissioning',
-    'Preventive Maintenance',
-    'Heavy Equipment Ops',
-    'Instrumentation & Control',
-    'Housekeeping'
+    'Visitor',
+    'Auditor',
+    'Service Engineer'
   ];
 
   // Engineer desk state
@@ -781,15 +776,12 @@ export default function App() {
   const handleAccessRequestSubmit = async () => {
     if (isSubmittingAccessRequest) return;
 
-    const targetEmpId = empForm.emp_id.trim() || selectedEmp?.emp_id;
-    if (!targetEmpId) {
-      showNotification('Please enter Employee ID or scan QR code first', 'warning');
-      return;
-    }
     if (!empForm.name.trim()) {
       showNotification('Please enter Employee Name', 'warning');
       return;
     }
+
+    const targetEmpId = empForm.emp_id.trim() || selectedEmp?.emp_id || '';
 
     setIsSubmittingAccessRequest(true);
     try {
@@ -818,7 +810,7 @@ export default function App() {
         } else {
           setSubmittedPermit({
             id: data.log_id || Date.now(),
-            emp_id: targetEmpId,
+            emp_id: targetEmpId || (data.permit?.emp_id || 'VISITOR'),
             emp_name: empForm.name.trim(),
             department: empForm.department,
             purpose: selectedPurpose,
@@ -840,7 +832,7 @@ export default function App() {
           }));
         } catch (e) {}
 
-        lookupEmployee(targetEmpId, true);
+        if (targetEmpId) lookupEmployee(targetEmpId, true);
         loadEmployees();
         loadEngineerRequests();
       } else {
@@ -1331,8 +1323,9 @@ export default function App() {
           {/* Form Fields */}
           <div className="space-y-3.5 text-xs">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Employee ID <span className="text-red-500">*</span>
+              <label className="block text-xs font-semibold text-slate-700 mb-1 flex items-center justify-between">
+                <span>Employee ID</span>
+                <span className="text-[10px] text-slate-400 font-normal">Optional</span>
               </label>
               <input
                 type="text"
@@ -1347,7 +1340,7 @@ export default function App() {
                 onBlur={() => {
                   if (empForm.emp_id) lookupEmployee(empForm.emp_id);
                 }}
-                placeholder="e.g. EMP1001"
+                placeholder="e.g. EMP1001 (Optional for Visitors/Auditors)"
                 className="w-full inset-3d border border-slate-300/80 rounded-md px-3.5 py-2.5 text-sm text-slate-900 font-mono focus:outline-none"
               />
             </div>
@@ -1499,9 +1492,9 @@ export default function App() {
           <div className="pt-3 border-t border-sky-100">
             <button
               onClick={handleAccessRequestSubmit}
-              disabled={!empForm.emp_id.trim() || isSubmittingAccessRequest}
+              disabled={!empForm.name.trim() || isSubmittingAccessRequest}
               className={`w-full py-3 font-bold text-xs flex items-center justify-center gap-2 ${
-                empForm.emp_id.trim() && !isSubmittingAccessRequest
+                empForm.name.trim() && !isSubmittingAccessRequest
                   ? 'btn-3d-primary text-white cursor-pointer'
                   : 'bg-slate-200 text-slate-400 rounded-md cursor-not-allowed border border-slate-300'
               }`}
