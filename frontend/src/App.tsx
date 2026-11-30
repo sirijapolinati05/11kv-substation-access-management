@@ -3402,7 +3402,6 @@ export default function App() {
                           <th className="px-4 py-3 whitespace-nowrap">Department</th>
                           <th className="px-4 py-3 whitespace-nowrap">Role / Designation</th>
                           <th className="px-4 py-3 whitespace-nowrap">Phone</th>
-                          <th className="px-4 py-3 whitespace-nowrap">11kV Certification</th>
                           <th className="px-4 py-3 whitespace-nowrap">QR Token</th>
                           <th className="px-4 py-3 text-right whitespace-nowrap">Actions</th>
                         </tr>
@@ -3450,14 +3449,6 @@ export default function App() {
                                 <td className="px-4 py-3.5 font-mono text-slate-600 text-[11px] whitespace-nowrap">
                                   {emp.phone || '-'}
                                 </td>
-                                <td className="px-4 py-3.5 whitespace-nowrap">
-                                  <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap ${
-                                    emp.authorized_11kv ? 'badge-3d-success' : 'badge-3d-danger'
-                                  }`}>
-                                    {emp.authorized_11kv ? <Check className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
-                                    {emp.authorized_11kv ? '11kV Certified' : 'Unauthorized'}
-                                  </span>
-                                </td>
                                 <td className="px-4 py-3.5 font-mono text-[10px] text-slate-500 whitespace-nowrap">
                                   {emp.qr_code}
                                 </td>
@@ -3475,7 +3466,7 @@ export default function App() {
                           })}
                         {employees.length === 0 && (
                           <tr>
-                            <td colSpan={8} className="px-4 py-8 text-center text-slate-400">
+                            <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
                               No employee records found. Click "Register New Employee" to add one.
                             </td>
                           </tr>
