@@ -48,12 +48,12 @@ import {
 import QRCodeLib from 'qrcode';
 import { Employee, Engineer, AccessLog, DashboardData, StaffMember } from './types';
 
-// API Base URL: checks VITE_API_URL or defaults to your Render backend in production
+// API Base URL:
+// In production or when local Python backend isn't running on port 8000,
+// directly connects to the live Render backend: https://one1kv-substation-access-management.onrender.com
 const API_BASE_URL = (
   (import.meta as any).env?.VITE_API_URL || 
-  (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1' 
-    ? 'https://one1kv-substation-access-management.onrender.com' 
-    : '')
+  'https://one1kv-substation-access-management.onrender.com'
 ).replace(/\/$/, '');
 
 const apiFetch = (path: string, options?: RequestInit) => {
