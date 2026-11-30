@@ -3052,8 +3052,8 @@ export default function App() {
             </div>
 
             {/* KPI Metrics Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div className="bg-white border border-sky-300 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="bg-white border border-sky-300 rounded-lg p-4 shadow-sm flex items-center justify-between">
                 <div>
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Supervisors</div>
                   <div className="text-2xl font-black text-sky-700 mt-1">
@@ -3061,12 +3061,12 @@ export default function App() {
                   </div>
                   <div className="text-[10px] text-slate-400 mt-0.5">Permit Issuing Authorities</div>
                 </div>
-                <div className="p-3 rounded-2xl bg-sky-50 text-sky-600">
+                <div className="p-3 rounded-lg bg-sky-50 text-sky-600">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
               </div>
 
-              <div className="bg-white border border-purple-300 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+              <div className="bg-white border border-purple-300 rounded-lg p-4 shadow-sm flex items-center justify-between">
                 <div>
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Registered Staff</div>
                   <div className="text-2xl font-black text-purple-700 mt-1">
@@ -3074,21 +3074,8 @@ export default function App() {
                   </div>
                   <div className="text-[10px] text-slate-400 mt-0.5">Total Employee Records</div>
                 </div>
-                <div className="p-3 rounded-2xl bg-purple-50 text-purple-600">
+                <div className="p-3 rounded-lg bg-purple-50 text-purple-600">
                   <Users className="w-6 h-6" />
-                </div>
-              </div>
-
-              <div className="bg-white border border-amber-300 rounded-2xl p-4 shadow-sm flex items-center justify-between">
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">11kV Certified</div>
-                  <div className="text-2xl font-black text-amber-600 mt-1">
-                    {employees.filter(e => e.authorized_11kv).length}
-                  </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">High-Voltage Certified</div>
-                </div>
-                <div className="p-3 rounded-2xl bg-amber-50 text-amber-600">
-                  <Zap className="w-6 h-6" />
                 </div>
               </div>
             </div>
